@@ -1,0 +1,303 @@
+<title>Workforce analytics dashboard</title>
+<meta name="claude:search" content="Interactive HR workforce analytics dashboard for a 239-row staff dataset. Filter by department, location, employment type and work type, then view headcount, salary, pay, tenure, hiring and location breakdowns, plus the full raw data table. Also called an HR dashboard or employee analytics report.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: sticky filter bar over a tabbed single-column workspace; KPI row first, then two-up chart cards. */
+:root{
+  --bg:#f3f5f8; --surface:#ffffff; --ink:#14181f; --muted:#5a6472; --grid:#e2e6eb; --line:#d5dae1;
+  --c1:#257de0; --c2:#f47230; --c3:#00b894; --on1:#ffffff; --on2:#10141a; --on3:#10141a;
+  --accent:#1757ac; --soft:#e8f0fb; --hover:#eef1f5;
+  --display:'Space Grotesk','Inter',system-ui,sans-serif; --body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1217; --surface:#161b22; --ink:#edf0f4; --muted:#9aa5b3; --grid:#262e38; --line:#323b47;
+    --c1:#338ced; --c2:#e76624; --c3:#00a888; --on1:#0b0f14; --on2:#0b0f14; --on3:#0b0f14;
+    --accent:#84b9f3; --soft:#1b2a3d; --hover:#1e252e; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1217; --surface:#161b22; --ink:#edf0f4; --muted:#9aa5b3; --grid:#262e38; --line:#323b47;
+  --c1:#338ced; --c2:#e76624; --c3:#00a888; --on1:#0b0f14; --on2:#0b0f14; --on3:#0b0f14;
+  --accent:#84b9f3; --soft:#1b2a3d; --hover:#1e252e; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:14px;line-height:1.45;
+  padding-block:0 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));}
+.wrap{max-width:1180px;margin:0 auto}
+header{padding-block:28px 14px}
+h1{font-family:var(--display);font-size:clamp(22px,3.4vw,32px);font-weight:700;letter-spacing:-.01em;margin:0 0 4px}
+.sub{color:var(--muted);margin:0;max-width:70ch}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:10px;border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:end}
+.fld{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1 1 150px}
+.fld label{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+select,input[type=search]{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:7px 8px;min-width:0;width:100%}
+select:focus-visible,input:focus-visible,button:focus-visible{outline:2px solid var(--c1);outline-offset:2px}
+button.reset{font:inherit;font-weight:500;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:6px;padding:7px 12px;cursor:pointer}
+button.reset:hover{background:var(--hover)}
+.count{color:var(--muted);font-size:12px;margin-top:8px}
+.count b{color:var(--ink);font-variant-numeric:tabular-nums}
+nav{display:flex;gap:2px;overflow-x:auto;margin-top:14px;border-bottom:1px solid var(--line)}
+nav button{font:inherit;font-weight:500;color:var(--muted);background:none;border:0;border-bottom:2px solid transparent;padding:9px 14px;cursor:pointer;white-space:nowrap;margin-bottom:-1px}
+nav button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--c1)}
+nav button:hover{color:var(--ink)}
+.view{display:none;padding-top:18px}
+.view.on{display:block}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+.kpi .k{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.kpi .v{font-family:var(--display);font-size:28px;font-weight:700;letter-spacing:-.01em;font-variant-numeric:tabular-nums;margin-top:2px}
+.kpi .n{font-size:12px;color:var(--muted)}
+.insights{background:var(--soft);border-radius:10px;padding:14px 18px;margin-bottom:16px}
+.insights h2{font-family:var(--display);font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin:0 0 6px;color:var(--accent)}
+.insights ul{margin:0;padding-left:18px}
+.insights li{margin:3px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;min-width:0}
+.card.wide{grid-column:1/-1}
+.card h3{font-family:var(--display);font-size:16px;font-weight:600;margin:0}
+.card .d{font-size:12px;color:var(--muted);margin:2px 0 12px}
+.hbrow{display:grid;grid-template-columns:minmax(88px,150px) minmax(0,1fr) 62px;align-items:center;gap:8px;padding:3px 0;border-radius:4px}
+.hbrow:hover{background:var(--hover)}
+.hbl{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hbt{height:14px;display:block}
+.hbb{display:block;height:100%;border-radius:0 4px 4px 0;min-width:1px}
+.hbv{font-size:12.5px;text-align:right;font-variant-numeric:tabular-nums;font-weight:500}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin-bottom:10px;font-size:12px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.srow{display:grid;grid-template-columns:minmax(88px,150px) minmax(0,1fr);align-items:center;gap:8px;padding:3px 0}
+.strack{display:flex;gap:2px;height:22px}
+.seg{display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;min-width:0;overflow:hidden;border-radius:3px;font-variant-numeric:tabular-nums}
+.seg:hover{filter:brightness(1.08)}
+.cols{display:flex;gap:6px;height:190px;padding-top:18px}
+.col{flex:1;min-width:0;display:grid;grid-template-rows:1fr auto;border-radius:4px}
+.col:hover{background:var(--hover)}
+.cp{position:relative}
+.cb{position:absolute;bottom:0;left:14%;right:14%;background:var(--c1);border-radius:4px 4px 0 0;min-height:1px}
+.cv{position:absolute;left:0;right:0;text-align:center;font-size:11.5px;font-weight:500;font-variant-numeric:tabular-nums}
+.cl{font-size:11px;color:var(--muted);text-align:center;padding-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tw{overflow:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--grid);white-space:nowrap}
+th{font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:600;background:var(--surface);position:sticky;top:0;cursor:pointer;user-select:none}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tbody tr:hover td{background:var(--hover)}
+.dt{max-height:560px}
+.tools{display:flex;gap:10px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+.tools input{max-width:320px}
+.empty{padding:40px 0;text-align:center;color:var(--muted)}
+#tip{position:fixed;z-index:20;pointer-events:none;background:var(--ink);color:var(--bg);font-size:12px;padding:6px 9px;border-radius:6px;max-width:260px;opacity:0;transition:opacity .08s}
+#tip.on{opacity:1}
+.foot{color:var(--muted);font-size:12px;margin-top:22px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+<header>
+  <h1>Workforce analytics dashboard</h1>
+  <p class="sub">Staff dataset of 239 records across 12 departments and 7 work locations, as cleaned (exact duplicate rows removed, nothing else changed). Use the filters to slice every view.</p>
+</header>
+
+<div class="bar">
+  <div class="filters">
+    <div class="fld"><label for="f-dept">Department</label><select id="f-dept"></select></div>
+    <div class="fld"><label for="f-loc">Work location</label><select id="f-loc"></select></div>
+    <div class="fld"><label for="f-etype">Employee type</label><select id="f-etype"></select></div>
+    <div class="fld"><label for="f-wtype">Work type</label><select id="f-wtype"></select></div>
+    <button class="reset" id="reset" type="button">Reset</button>
+  </div>
+  <div class="count" id="count" aria-live="polite"></div>
+</div>
+
+<nav role="tablist" aria-label="Dashboard views" id="tabs">
+  <button role="tab" data-v="overview">Overview</button>
+  <button role="tab" data-v="pay">Pay</button>
+  <button role="tab" data-v="workforce">Workforce mix</button>
+  <button role="tab" data-v="locations">Locations and hiring</button>
+  <button role="tab" data-v="summary">Department summary</button>
+  <button role="tab" data-v="high">Above 100K</button>
+  <button role="tab" data-v="data">Data table</button>
+</nav>
+
+<section class="view" id="v-overview"></section>
+<section class="view" id="v-pay"></section>
+<section class="view" id="v-workforce"></section>
+<section class="view" id="v-locations"></section>
+<section class="view" id="v-summary"></section>
+<section class="view" id="v-high"></section>
+<section class="view" id="v-data"></section>
+
+<p class="foot">Salary figures are as recorded in the source file (no currency stated; staff sit in India, New Zealand and the USA). The 21 exact duplicate rows were removed; every other record is included unedited. Headcount counts rows; FTE-adjusted headcount sums the FTE column.</p>
+</div>
+<div id="tip" role="tooltip"></div>
+
+<script>
+const DATA = [["PR00147","Minerva","Ricardot","Male","Engineering",120000.0,"2018-11-12","Above 100K",1.0,"Permanent","Full Time","Remote",8],["PR04686","Oona","Donan","Female","Business Development",98000.0,"2019-09-02","50 - 100K",0.9,"Permanent","Part Time","Seattle, USA",7],["SQ04612","Mick","Spraberry","Female","Services",120000.0,"2020-03-12","Above 100K",0.9,"Permanent","Part Time","Remote",7],["VT01803","Freddy","Linford","Female","Training",93128.34,"2018-03-05","50 - 100K",1.0,"Fixed Term","Full Time","Seattle, USA",9],["TN02749","Parasuramudu","Jamakayala","Female","Training",57002.02,"2018-04-02","50 - 100K",0.7,"Permanent","Part Time","Hyderabad, India",9],["SQ00144","Collen","Dunbleton","Male","Engineering",118976.16,"2020-10-16","Above 100K",1.0,"Permanent","Full Time","Wellington, New Zealand",6],["PR04601","Yedukondalu","Panditula","NA","Support",104802.63,"2021-11-02","Above 100K",1.0,"Permanent","Full Time","Hyderabad, India",5],["SQ01854","Jessica","Callcott","Female","Marketing",66017.18,"2019-06-27","50 - 100K",0.9,"Permanent","Part Time","Remote",7],["SQ00612","Leena","Bruckshaw","Male","Research and Development",74279.01,"2019-01-01","50 - 100K",1.0,"Permanent","Full Time","Wellington, New Zealand",8],["PR00419","Billi","Fellgate","Female","Business Development",68980.52,"2019-01-29","50 - 100K",0.8,"Permanent","Part Time","Remote",8],["VT00578","Magnum","Locksley","Female","Services",42314.39,"2021-10-18","50 - 100K",1.0,"Fixed Term","Full Time","Remote",5],["TN01281","Cletus","McGarahan","Female","Engineering",114425.19,"2020-01-27","Above 100K",1.0,"Permanent","Full Time","Wellington, New Zealand",7],["PR04473","Wyn","Treadger","Female","Business Development",69192.85,"2021-04-19","50 - 100K",1.0,"Permanent","Full Time","Columbus, USA",6],["VT02417","Evangelina","Lergan","Male","Support",61214.26,"2018-03-12","50 - 100K",1.0,"Temporary","Full Time","Auckland, New Zealand",9],["SQ00691","Verla","Timmis","Male","Support",54137.05,"2019-10-25","50 - 100K",1.0,"Permanent","Full Time","Remote",7],["TN00214","Devsena","Veluvalapalli","Female","Training",37902.35,"2019-12-24","50 - 100K",1.0,"Permanent","Full Time","Chennai, India",7],["VT02539","Devinne","Tuny","Male","Engineering",39969.72,"2018-12-10","50 - 100K",1.0,"Temporary","Full Time","Columbus, USA",8],["SQ04598","Pearla","Beteriss","Male","Services",69913.39,"2019-04-29","50 - 100K",1.0,"Permanent","Full Time","Remote",8],["TN00464","Gopal","Venkata","Male","Research and Development",52748.63,"2020-01-27","50 - 100K",1.0,"Permanent","Full Time","Chennai, India",7],["PR00893","Vasavi","Veeravasarapu","Male","Human Resources",50310.09,"2021-03-30","50 - 100K",0.4,"Permanent","Part Time","Hyderabad, India",6],["PR00882","Jill","Shipsey","Male","Accounting",52963.65,"2021-04-02","50 - 100K",0.3,"Permanent","Part Time","Columbus, USA",6],["PR03445","Myrle","Prandoni","Male","Sales",62195.47,"2021-08-26","50 - 100K",1.0,"Permanent","Full Time","Remote",5],["TN03416","Seward","Kubera","Male","Engineering",43329.22,"2019-12-10","50 - 100K",0.5,"Fixed Term","Part Time","Remote",7],["TN00890","Mayur","Kousika","Female","Training",71570.99,"2021-02-22","50 - 100K",0.5,"Permanent","Part Time","Hyderabad, India",6],["VT04137","Marissa","Infante","NA","Training",78840.23,"2019-06-17","50 - 100K",1.0,"Temporary","Full Time","Remote",7],["PR02603","Dinanath","Simhambhatla","Female","Human Resources",61994.76,"2019-11-25","50 - 100K",0.3,"Permanent","Part Time","Hyderabad, India",7],["PR03158","Danica","Nayshe","Female","Services",89690.38,"2018-04-16","50 - 100K",1.0,"Permanent","Full Time","Wellington, New Zealand",9],["PR02288","Althea","Bronger","Male","Product Management",104335.04,"2020-02-13","Above 100K",1.0,"Permanent","Full Time","Columbus, USA",7],["VT03849","Leonidas","Cavaney","Male","Accounting",52246.29,"2019-04-18","50 - 100K",1.0,"Temporary","Full Time","Wellington, New Zealand",8],["SQ01395","Dennison","Crosswaite","Male","Legal",90697.67,"2021-01-25","50 - 100K",0.8,"Permanent","Part Time","Seattle, USA",6],["SQ02559","Aldrich","Glenny","Male","Business Development",90884.32,"2019-12-27","50 - 100K",1.0,"Permanent","Full Time","Columbus, USA",7],["VT04627","Yvette","Bett","Male","Human Resources",76320.44,"2021-07-06","50 - 100K",0.8,"Temporary","Part Time","Remote",5],["VT03537","Renaldo","Thomassin","Male","Business Development",73360.38,"2020-05-21","50 - 100K",1.0,"Temporary","Full Time","Remote",7],["PR01662","Genevra","Friday","Female","Research and Development",50449.46,"2018-11-14","50 - 100K",0.8,"Permanent","Part Time","Auckland, New Zealand",8],["VT02313","Thekla","Lynnett","Male","Training",53949.26,"2019-12-09","50 - 100K",1.0,"Temporary","Full Time","Columbus, USA",7],["SQ01620","Westbrook","Brandino","Male","Legal",113616.23,"2018-06-04","Above 100K",1.0,"Permanent","Full Time","Remote",9],["VT04681","Nickolai","Artin","Female","Product Management",110906.35,"2018-11-30","Above 100K",1.0,"Temporary","Full Time","Wellington, New Zealand",8],["TN04246","Shaylyn","Ransbury","Female","Support",100371.31,"2020-08-24","Above 100K",0.8,"Fixed Term","Part Time","Auckland, New Zealand",6],["TN02570","Grady","Rochelle","Female","Accounting",69163.39,"2018-10-24","50 - 100K",1.0,"Permanent","Full Time","Remote",8],["VT02801","Shellysheldon","Mahady","Male","Training",114691.03,"2020-07-27","Above 100K",1.0,"Temporary","Full Time","Wellington, New Zealand",6],["SQ01177","Nazeer","Basha Mustafa","Male","Human Resources",86556.96,"2020-09-30","50 - 100K",1.0,"Permanent","Full Time","Hyderabad, India",6],["VT01740","Ginger","Myott","Female","Services",31172.77,"2019-07-19","50 - 100K",1.0,"Fixed Term","Full Time","Remote",7],["TN01876","Aileen","McCritchie","Male","Business Development",80169.42,"2020-08-10","50 - 100K",1.0,"Permanent","Full Time","Auckland, New Zealand",6],["VT03988","Venkat","Kodi","Female","Support",58935.92,"2019-09-09","50 - 100K",1.0,"Temporary","Full Time","Hyderabad, India",7],["TN00227","Raghuveer","Yettugunna","Female","Support",63555.73,"2020-11-24","50 - 100K",1.0,"Permanent","Full Time","Chennai, India",6],["VT01092","Tabby","Astall","Male","Accounting",57419.35,"2018-07-24","50 - 100K",1.0,"Fixed Term","Full Time","Auckland, New Zealand",8],["TN03169","Doe","Clubley","Female","Product Management",67818.14,"2018-11-02","50 - 100K",0.6,"Fixed Term","Part Time","Remote",8],["SQ01402","Sahaj","Jonnalagadda","Female","Engineering",44403.77,"2018-11-12","50 - 100K",1.0,"Permanent","Full Time","Hyderabad, India",8],["SQ00360","Orlando","Gorstidge","Male","Marketing",40753.54,"2018-02-21","50 - 100K",0.6,"Permanent","Part Time","Wellington, New Zealand",9],["PR02208","Gowri","Sankar Chakrala","Female","Training",102934.09,"2021-04-29","Above 100K",1.0,"Permanent","Full Time","Hyderabad, India",6],["SQ01637","Joaquin","McVitty","Male","Sales",68860.4,"2019-02-12","50 - 100K",0.4,"Permanent","Part Time","Columbus, USA",8],["TN03210","Suman","Katte","Male","Training",79567.69,"2018-06-21","50 - 100K",1.0,"Fixed Term","Full Time","Chennai, India",8],["PR03844","Brose","MacCorkell","Female","Human Resources",35943.62,"2020-09-04","50 - 100K",1.0,"Permanent","Full Time","Columbus, USA",6],["VT04093","Prasanna","Lakshmi Payasam","Female","Training",116767.63,"2020-04-28","Above 100K",0.4,"Temporary","Part Time","Chennai, India",7],["SQ02246","Matias","Cormack","Male","Research and Development",85455.53,"2020-01-09","50 - 100K",1.0,"Permanent","Full Time","Wellington, New Zealand",7],["TN03032","Jaipal","Potanapudi","Female","Research and Development",39700.82,"2021-01-07","50 - 100K",0.8,"Permanent","Part Time","Chennai, India",6],["SQ00914","Duran","Appala","Female","Product Management",38438.24,"2020-05-11","50 - 100K",1.0,"Permanent","Full Time","Chennai, India",7],["SQ02525","Mickie","Dagwell","Male","Engineering",50855.53,"2021-01-25","50 - 100K",1.0,"Permanent","Full Time","Wellington, New Zealand",6],["PR02782","Isaak","Rawne","Male","Marketing",37362.3,"2019-06-26","50 - 100K",1.0,"Permanent","Full Time","Auckland, New Zealand",7],["TN03331","Crawford","Scad","Male","Human Resources",72876.91,"2019-05-27","50 - 100K",0.4,"Fixed Term","Part Time","Auckland, New Zealand",8],["VT01249","Brendan","Edgeller","Female","Legal",31042.51,"2021-10-04","50 - 100K",0.3,"Fixed Term","Part Time","Remote",5],["PR00576","Lalitchandra","Vadali","Female","Legal",63705.4,"2019-08-05","50 - 100K",1.0,"Permanent","Full Time","Hyderabad, India",7],["VT02260","Rhiamon","Mollison","Female","Research and Development",59434.18,"2020-04-10","50 - 100K",1.0,"Temporary","Full Time","Seattle, USA",7],["TN02883","John","Joseph","Female","Sales",84762.76,"2018-08-20","50 - 100K",1.0,"Permanent","Full Time","Hyderabad, India",8],["SQ03024","Inge","Creer","Female","Services",69057.32,"2018-10-17","50 - 100K",1.0,"Permanent","Full Time","Wellington, New Zealand",8],["TN04428","Tadio","Audritt","NA","Human Resources",99448.78,"2019-01-08","50 - 100K",1.0,"Fixed Term","Full Time","Wellington, New Zealand",8],["SQ03350","Felice","McMurty","Female","Product Management",66865.49,"2019-02-18","50 - 100K",1.0,"Permanent","Full Time","Seattle, USA",8],["VT03421","Alic","Bagg","Male","Legal",113747.56,"2021-03-15","Above 100K",0.7,"Temporary","Part Time","Columbus, USA",6],["PR01346","Adolph","McNalley","Male","Business Development",85918.61,"2018-02-05","50 - 100K",1.0,"Permanent","Full Time","Columbus, USA",9],["VT02118","Oorjit","Nandanavanam","Female","Engineering",51165.37,"2021-02-10","50 - 100K",1.0,"Fixed Term","Full Time","Hyderabad, India",6],["TN02496","Ponnan","Delhi","NA","Human Resources",67957.9,"2018-11-26","50 - 100K",1.0,"Permanent","Full Time","Chennai, India",8],["VT02491","Alexis","Gotfrey","Male","Engineering",114465.93,"2018-07-10","Above 100K",1.0,"Temporary","Full Time","Wellington, New Zealand",8],["PR03980","Kath","Bletsoe","Male","Marketing",65699.02,"2020-04-30","50 - 100K",1.0,"Permanent","Full Time","Columbus, USA",7],["VT03307","Tallie","Chaikovski","Male","Sales",83191.95,"2019-08-23","50 - 100K",0.6,"Temporary","Part Time","Remote",7],["TN04058","Subbarao","Malladi","Male","Product Management",106775.14,"2019-04-08","Above 100K",1.0,"Fixed Term","Full Time","Hyderabad, India",8],["VT03993","Dulce","Colbeck","Male","Human Resources",83396.5,"2021-03-30","50 - 100K",1.0,"Temporary","Full Time","Auckland, New Zealand",6],["VT02663","Sravanthi","Chalaki","Male","Legal",28481.16,"2021-02-01","50 - 100K",1.0,"Temporary","Full Time","Chennai, India",6],["PR03034","Sreenivasa","Naik Gudiwada","Male","Sales",32192.15,"2021-10-04","50 - 100K",1.0,"Permanent","Full Time","Hyderabad, India",5],["PR01159","Mollie","Hanway","Male","Engineering",112645.99,"2019-10-21","Above 100K",0.6,"Permanent","Part Time","Seattle, USA",7],["SQ03476","Ramalingam","Kothapeta","NA","Accounting",107107.6,"2018-08-13","Above 100K",0.9,"Permanent","Part Time","Chennai, India",8],["PR04380","Van","Tuxwell","Female","Business Development",80695.74,"2019-11-18","50 - 100K",0.8,"Permanent","Part Time","Columbus, USA",7],["TN00182","Camilla","Castle","Female","Product Management",75475.93,"2019-11-25","50 - 100K",1.0,"Permanent","Full Time","Remote",7],["VT01523","Charmane","Heistermann","Female","Business Development",86558.58,"2020-02-26","50 - 100K",1.0,"Fixed Term","Full Time","Remote",7],["PR00916","Inger","Chapelhow","Female","Research and Development",84309.95,"2021-11-01","50 - 100K",1.0,"Permanent","Full Time","Remote",5],["PR01211","Enoch","Dowrey","Male","Accounting",91645.04,"2021-01-27","50 - 100K",1.0,"Permanent","Full Time","Auckland, New Zealand",6],["VT01684","Audry","Yu","Female","Training",101187.36,"2018-06-07","Above 100K",1.0,"Fixed Term","Full Time","Columbus, USA",9],["TN04740","Tristam","Cuming","Female","Support",104038.9,"2019-12-16","Above 100K",1.0,"Fixed Term","Full Time","Remote",7],["TN03575","Janina","Wolverson","Female","Research and Development",99683.67,"2019-02-04","50 - 100K",1.0,"Fixed Term","Full Time","Seattle, USA",8],["VT04984","Dell","Molloy","Male","Engineering",47362.62,"2020-05-22","50 - 100K",1.0,"Temporary","Full Time","Remote",7],["PR00095","Devrat","Damarsingh","Female","Business Development",70649.46,"2020-01-13","50 - 100K",1.0,"Permanent","Full Time","Hyderabad, India",7],["SQ03546","Amlankusum","Rajabhushan","Female","Legal",75733.74,"2021-07-05","50 - 100K",1.0,"Permanent","Full Time","Hyderabad, India",5],["VT02374","Delphine","Jewis","Female","Accounting",71823.56,"2018-10-01","50 - 100K",0.3,"Temporary","Part Time","Remote",8],["SQ00450","Louise","Lamming","Female","Sales",41934.71,"2020-04-22","50 - 100K",1.0,"Permanent","Full Time","Remote",7],["PR03804","Pratigya","Rema","Male","Legal",66572.58,"2020-12-28","50 - 100K",1.0,"Permanent","Full Time","Chennai, India",6],["SQ04488","Ramnath","Ravuri","Male","Marketing",76932.6,"2019-01-28","50 - 100K",1.0,"Permanent","Full Time","Hyderabad, India",8],["TN00735","Caresa","Christer","Male","Support",59258.19,"2018-12-18","50 - 100K",0.8,"Permanent","Part Time","Seattle, USA",8],["VT01893","Lindy","Guillet","Male","Training",112778.28,"2018-05-30","Above 100K",1.0,"Fixed Term","Full Time","Remote",9],["SQ02223","Pippy","Shepperd","Female","Accounting",44845.33,"2018-06-26","50 - 100K",1.0,"Permanent","Full Time","Seattle, USA",8],["PR02010","Prerana","Nishita","Male","Product Management",115191.38,"2020-06-22","Above 100K",1.0,"Permanent","Full Time","Hyderabad, India",6],["SQ00498","Amery","Ofer","Female","Legal",111049.84,"2021-07-16","Above 100K",1.0,"Permanent","Full Time","Wellington, New Zealand",5],["PR02113","Beverie","Moffet","Female","Support",75974.99,"2020-12-07","50 - 100K",1.0,"Permanent","Full Time","Remote",6],["TN00727","Dulsea","Folkes","Female","Services",42161.77,"2019-01-29","50 - 100K",1.0,"Permanent","Full Time","Auckland, New Zealand",8],["SQ01697","Makshi","Vinutha","Male","Business Development",71371.37,"2018-10-19","50 - 100K",1.0,"Permanent","Full Time","Hyderabad, India",8],["SQ01519","Caron","Kolakovic","Male","Accounting",49915.14,"2019-03-26","50 - 100K",1.0,"Permanent","Full Time","Remote",8],["VT03500","Shiuli","Sapna","Male","Support",37062.1,"2021-06-10","50 - 100K",1.0,"Temporary","Full Time","Chennai, India",5],["TN01210","Alyosha","Riquet","Male","Legal",89838.77,"2019-05-17","50 - 100K",1.0,"Permanent","Full Time","Remote",8],["SQ03321","Gradey","Litton","Female","Accounting",68887.84,"2018-07-16","50 - 100K",1.0,"Permanent","Full Time","Remote",8],["TN04058","Vasu","Nandin","Male","Product Management",106775.14,"2019-04-08","Above 100K",1.0,"Fixed Term","Full Time","Hyderabad, India",8],["SQ00841","Bhuvan","Pals","Female","Services",89690.38,"2018-04-23","50 - 100K",1.0,"Permanent","Full Time","Hyderabad, India",9],["SQ04603","Natalee","Craiker","Male","Product Management",111229.47,"2018-10-29","Above 100K",1.0,"Permanent","Full Time","Remote",8],["TN01028","Alicea","Pudsall","Male","Accounting",67633.85,"2018-08-28","50 - 100K",1.0,"Permanent","Full Time","Columbus, USA",8],["VT04028","Michale","Rolf","Male","Services",111815.49,"2020-03-05","Above 100K",0.7,"Temporary","Part Time","Remote",7],["TN03068","Gumwant","Veera","Male","Business Development",39784.24,"2018-12-31","50 - 100K",1.0,"Fixed Term","Full Time","Chennai, India",8],["VT03701","Narois","Motiwala","Female","Product Management",89829.33,"2019-11-25","50 - 100K",1.0,"Temporary","Full Time","Chennai, India",7],["TN04101","Marline","Wahncke","Male","Legal",72843.23,"2018-06-29","50 - 100K",1.0,"Fixed Term","Full Time","Wellington, New Zealand",8],["TN01632","Katya","Hundy","Male","Business Development",88511.17,"2020-04-29","50 - 100K",1.0,"Permanent","Full Time","Columbus, USA",7],["PR01956","Jamesy","O'Ferris","Male","Accounting",36547.58,"2018-11-12","50 - 100K",1.0,"Permanent","Full Time","Remote",8],["PR02140","Anjushri","Chandiramani","Male","Accounting",95954.02,"2019-04-12","50 - 100K",0.3,"Permanent","Part Time","Hyderabad, India",8],["SQ03626","Krishnakanta","Vellanki","Female","Training",95677.9,"2021-07-19","50 - 100K",0.3,"Permanent","Part Time","Chennai, India",5],["VT01610","Dhruv","Manjunath","Female","Accounting",76303.82,"2018-12-24","50 - 100K",1.0,"Fixed Term","Full Time","Hyderabad, India",8],["TN01340","Granny","Spencelayh","Male","Legal",99460.78,"2020-05-05","50 - 100K",1.0,"Permanent","Full Time","Remote",7],["TN00698","Barbara-anne","Kenchington","Female","Support",88034.67,"2019-07-23","50 - 100K",1.0,"Permanent","Full Time","Remote",7],["SQ00960","Calvin","O'Carroll","Female","Research and Development",44447.26,"2020-01-16","50 - 100K",0.4,"Permanent","Part Time","Seattle, USA",7],["SQ01998","Vanmala","Shriharsha","Male","Product Management",40445.29,"2021-07-16","50 - 100K",1.0,"Permanent","Full Time","Chennai, India",5],["PR04446","Sameer","Shashank Sapra","Female","Research and Development",92336.08,"2021-08-23","50 - 100K",1.0,"Permanent","Full Time","Hyderabad, India",5],["SQ01283","Barr","Faughny","Female","Marketing",68008.55,"2020-08-19","50 - 100K",1.0,"Permanent","Full Time","Auckland, New Zealand",6],["SQ01026","Anumati","Shyamari Meherhomji","Male","Product Management",74924.65,"2021-02-12","50 - 100K",1.0,"Permanent","Full Time","Hyderabad, India",6],["TN01912","Fred","Dudeney","Male","Services",88689.09,"2019-10-02","50 - 100K",1.0,"Permanent","Full Time","Seattle, USA",7],["VT02319","Tarala","Vishaal","Female","Research and Development",96555.53,"2019-01-24","50 - 100K",0.2,"Temporary","Part Time","Hyderabad, India",8],["SQ04960","Shubhra","Potla","Female","Support",71924.85,"2019-12-23","50 - 100K",1.0,"Permanent","Full Time","Chennai, India",7],["SQ01829","Mabel","Orrow","Male","Product Management",31241.24,"2019-09-17","50 - 100K",1.0,"Permanent","Full Time","Remote",7],["SQ00022","Carlin","Demke","Male","Business Development",110042.37,"2020-03-24","Above 100K",1.0,"Permanent","Full Time","Columbus, USA",7],["TN00214","Hemavati","Muthiah","Female","Training",37902.35,"2019-12-24","50 - 100K",1.0,"Permanent","Full Time","Chennai, India",7],["TN02798","Krittika","Gaekwad","Female","Business Development",33031.26,"2019-01-03","50 - 100K",0.4,"Permanent","Part Time","Hyderabad, India",8],["VT02532","Adey","Ryal","Female","Legal",32496.88,"2018-05-14","50 - 100K",1.0,"Temporary","Full Time","Remote",9],["PR02321","Evanne","Sheryn","Female","Services",81897.79,"2018-02-15","50 - 100K",1.0,"Permanent","Full Time","Auckland, New Zealand",9],["SQ03116","Syd","Fearn","Male","Engineering",108872.77,"2019-02-25","Above 100K",1.0,"Permanent","Full Time","Remote",8],["SQ02638","Cara","Havers","Male","Marketing",89605.13,"2018-06-07","50 - 100K",1.0,"Permanent","Full Time","Seattle, USA",9],["VT03704","Egor","Minto","NA","Legal",63447.07,"2020-11-13","50 - 100K",1.0,"Temporary","Full Time","Wellington, New Zealand",6],["VT04552","Theresita","Chasmer","Female","Product Management",106665.67,"2018-07-30","Above 100K",1.0,"Temporary","Full Time","Columbus, USA",8],["SQ04665","Collin","Jagson","Male","Services",100424.23,"2019-12-02","Above 100K",1.0,"Permanent","Full Time","Auckland, New Zealand",7],["VT00336","Shevantilal","Muppala","Male","Services",47646.95,"2019-11-22","50 - 100K",0.3,"Fixed Term","Part Time","Chennai, India",7],["TN01256","Shattesh","Utpat","Male","Legal",28481.16,"2020-03-26","50 - 100K",1.0,"Permanent","Full Time","Hyderabad, India",7],["PR03271","Stan","Tolliday","Female","Sales",39535.49,"2018-10-24","50 - 100K",0.3,"Permanent","Part Time","Remote",8],["VT01101","Adela","Dowsett","Male","Support",95017.1,"2018-07-02","50 - 100K",1.0,"Fixed Term","Full Time","Seattle, USA",8],["TN04660","Thedrick","Bothwell","Male","Business Development",69764.1,"2020-12-30","50 - 100K",1.0,"Fixed Term","Full Time","Seattle, USA",6],["VT00596","Letisha","Carrett","Female","Sales",84598.88,"2020-10-12","50 - 100K",1.0,"Fixed Term","Full Time","Seattle, USA",6],["VT03552","Kamalakshi","Mukundan","Male","Engineering",36536.26,"2021-06-11","50 - 100K",1.0,"Temporary","Full Time","Hyderabad, India",5],["TN00083","Chandana","Sannidhi Surnilla","Female","Business Development",61688.77,"2018-09-03","50 - 100K",0.9,"Permanent","Part Time","Chennai, India",8],["SQ02643","Indu","Varada Sumedh","Female","Engineering",88425.08,"2019-07-16","50 - 100K",1.0,"Permanent","Full Time","Hyderabad, India",7],["SQ00914","Karuna","Pashupathy","Female","Product Management",38438.24,"2020-05-11","50 - 100K",1.0,"Permanent","Full Time","Chennai, India",7],["TN02674","Antonetta","Coggeshall","Male","Sales",96753.78,"2021-10-25","50 - 100K",1.0,"Permanent","Full Time","Auckland, New Zealand",5],["TN02727","Wald","Bountiff","Female","Support",28974.03,"2019-09-25","50 - 100K",1.0,"Permanent","Full Time","Auckland, New Zealand",7],["VT01323","Mardav","Ramaswami","Female","Business Development",86233.83,"2019-08-29","50 - 100K",1.0,"Fixed Term","Full Time","Chennai, India",7],["PR03886","Edd","MacKnockiter","Male","Accounting",119022.49,"2021-08-23","Above 100K",1.0,"Permanent","Full Time","Auckland, New Zealand",5],["PR00746","Hogan","Iles","Female","Accounting",114177.23,"2020-03-18","Above 100K",1.0,"Permanent","Full Time","Wellington, New Zealand",7],["SQ03387","Robinia","Scholling","Female","Human Resources",100731.95,"2020-04-15","Above 100K",1.0,"Permanent","Full Time","Auckland, New Zealand",7],["SQ00105","Sarayu","Ragunathan","Female","Training",86010.54,"2018-03-05","50 - 100K",1.0,"Permanent","Full Time","Chennai, India",9],["SQ02424","Kevalkumar","Solanki","Male","Accounting",52270.22,"2019-02-25","50 - 100K",0.3,"Permanent","Part Time","Chennai, India",8],["VT01703","Upendra","Swati","Male","Engineering",61624.77,"2018-11-26","50 - 100K",0.3,"Fixed Term","Part Time","Hyderabad, India",8],["SQ02703","Deepit","Ranjana","Female","Marketing",104903.79,"2019-07-03","Above 100K",1.0,"Permanent","Full Time","Chennai, India",7],["VT04373","Edi","Hofton","Male","Research and Development",28160.79,"2018-01-29","50 - 100K",1.0,"Temporary","Full Time","Remote",9],["SQ03733","Revkah","Antonacci","Male","Engineering",109143.17,"2020-04-24","Above 100K",1.0,"Permanent","Full Time","Wellington, New Zealand",7],["VT04467","Amal","Nimesh","Female","Marketing",70755.5,"2020-09-16","50 - 100K",0.8,"Temporary","Part Time","Hyderabad, India",6],["VT01610","Kunja","Prashanta Vibha","Female","Accounting",76303.82,"2018-12-24","50 - 100K",1.0,"Fixed Term","Full Time","Hyderabad, India",8],["PR02016","Iris","Wagg","Female","Engineering",58861.19,"2019-07-08","50 - 100K",1.0,"Permanent","Full Time","Columbus, USA",7],["VT04415","Malory","Biles","Female","Training",58744.17,"2018-03-12","50 - 100K",1.0,"Temporary","Full Time","Columbus, USA",9],["TN04067","Lea","Chaplin","Female","Human Resources",73488.68,"2019-04-15","50 - 100K",1.0,"Fixed Term","Full Time","Seattle, USA",8],["TN04175","Hinda","Label","Female","Human Resources",92704.48,"2018-11-26","50 - 100K",1.0,"Fixed Term","Full Time","Columbus, USA",8],["VT00687","Godavari","Veena","Male","Engineering",78443.78,"2019-05-14","50 - 100K",1.0,"Fixed Term","Full Time","Hyderabad, India",8],["PR01269","Eleonore","Airdrie","Female","Engineering",97105.19,"2021-08-17","50 - 100K",1.0,"Permanent","Full Time","Columbus, USA",5],["TN00579","Rafaelita","Blaksland","Female","Services",109163.39,"2020-07-07","Above 100K",0.8,"Permanent","Part Time","Seattle, USA",6],["TN03097","Bendite","Bloan","Male","Marketing",31816.57,"2019-02-01","50 - 100K",0.3,"Fixed Term","Part Time","Remote",8],["SQ02174","Sidoney","Yitzhok","Female","Engineering",118442.54,"2020-12-28","Above 100K",1.0,"Permanent","Full Time","Auckland, New Zealand",6],["PR02957","Vaughn","Carvill","Female","Training",84745.93,"2019-08-30","50 - 100K",1.0,"Permanent","Full Time","Wellington, New Zealand",7],["TN01601","Melva","Jickells","Female","Product Management",68795.48,"2021-03-22","50 - 100K",0.2,"Permanent","Part Time","Remote",6],["SQ01730","Austine","Littlewood","Female","Services",32269.91,"2018-09-03","50 - 100K",1.0,"Permanent","Full Time","Remote",8],["TN03355","Ruby","Cracie","Male","Research and Development",78705.93,"2018-11-05","50 - 100K",1.0,"Fixed Term","Full Time","Seattle, USA",8],["VT01246","Zach","Polon","Male","Marketing",53535.62,"2020-10-06","50 - 100K",0.5,"Fixed Term","Part Time","Seattle, USA",6],["PR02275","Louise","Lamming","Female","Sales",41934.71,"2019-11-11","50 - 100K",1.0,"Permanent","Full Time","Remote",7],["TN04166","Tadio","Dowdle","Female","Product Management",91929.69,"2020-09-11","50 - 100K",1.0,"Fixed Term","Full Time","Remote",6],["SQ00070","Larissa","Ingledow","Male","Research and Development",62281.24,"2018-06-21","50 - 100K",1.0,"Permanent","Full Time","Remote",8],["TN01701","Yves","Pawlik","Male","Accounting",57925.91,"2019-04-17","50 - 100K",0.5,"Permanent","Part Time","Wellington, New Zealand",8],["VT03298","Nonah","Bissell","Male","Engineering",82239.53,"2020-01-16","50 - 100K",1.0,"Temporary","Full Time","Columbus, USA",7],["TN04892","Luca","Wolstenholme","Male","Engineering",53184.02,"2018-03-21","50 - 100K",1.0,"Fixed Term","Full Time","Remote",9],["PR01055","Devasree","Fullara Saurin","Male","Accounting",35936.31,"2018-05-21","50 - 100K",1.0,"Permanent","Full Time","Chennai, India",9],["SQ04437","Hephzibah","Summerell","Female","Services",28305.08,"2019-10-16","50 - 100K",1.0,"Permanent","Full Time","Remote",7],["PR00770","Beryl","Burnsyde","Male","Legal",29774.76,"2020-10-01","50 - 100K",1.0,"Permanent","Full Time","Wellington, New Zealand",6],["VT01762","Geena","Raghavanpillai","Male","Accounting",102515.81,"2020-03-12","Above 100K",1.0,"Fixed Term","Full Time","Chennai, India",7],["VT04273","Brad","Gumb","Male","Accounting",38825.18,"2019-08-19","50 - 100K",1.0,"Temporary","Full Time","Remote",7],["SQ00187","Rupak","Mehra","Female","Services",71229.42,"2020-12-01","50 - 100K",1.0,"Permanent","Full Time","Hyderabad, India",6],["PR00113","Van","Tuxwell","Female","Business Development",80695.74,"2018-09-17","50 - 100K",1.0,"Permanent","Full Time","Columbus, USA",8],["PR01383","Addi","Studdeard","Female","Product Management",72502.61,"2021-02-08","50 - 100K",1.0,"Permanent","Full Time","Wellington, New Zealand",6],["TN00258","Joyce","Leyband","Female","Product Management",68197.9,"2020-10-15","50 - 100K",1.0,"Permanent","Full Time","Auckland, New Zealand",6],["VT00476","Adolph","Hartin","Male","Product Management",89960.6,"2019-02-19","50 - 100K",1.0,"Fixed Term","Full Time","Auckland, New Zealand",8],["TN01256","Sawini","Chandan","Male","Legal",28481.16,"2020-03-26","50 - 100K",1.0,"Permanent","Full Time","Hyderabad, India",7],["VT04093","Baruna","Ogale","Female","Training",116767.63,"2020-04-28","Above 100K",0.4,"Temporary","Part Time","Chennai, India",7],["TN01566","Fonzie","O'Shea","Male","Product Management",80360.41,"2020-12-02","50 - 100K",1.0,"Permanent","Full Time","Remote",6],["PR04851","Rodina","Drinan","Female","Sales",77045.44,"2019-06-20","50 - 100K",1.0,"Permanent","Full Time","Remote",7],["PR00007","Torrance","Collier","Female","Training",96135.75,"2020-07-13","50 - 100K",0.3,"Permanent","Part Time","Wellington, New Zealand",6],["SQ03491","Freda","Legan","Female","Sales",102129.37,"2021-07-19","Above 100K",1.0,"Permanent","Full Time","Columbus, USA",5],["SQ02465","Bernie","Gorges","Female","Training",99965.97,"2018-02-02","50 - 100K",1.0,"Permanent","Full Time","Remote",9],["VT00194","Violante","Courtonne","Female","Product Management",49625.64,"2021-07-07","50 - 100K",0.5,"Fixed Term","Part Time","Remote",5],["TN00328","Jeannie","Petracco","Female","Engineering",94815.28,"2018-12-06","50 - 100K",1.0,"Permanent","Full Time","Seattle, USA",8],["PR03137","Jagajeet","Viraj","Male","Support",36714.38,"2020-12-10","50 - 100K",1.0,"Permanent","Full Time","Chennai, India",6],["PR00246","Husein","Augar","Female","Marketing",67905.8,"2020-12-29","50 - 100K",1.0,"Permanent","Full Time","Remote",6],["SQ02371","Alida","Welman","Male","Human Resources",69862.38,"2018-12-24","50 - 100K",1.0,"Permanent","Full Time","Wellington, New Zealand",8],["VT04350","Kulbhushan","Moorthy","Male","Business Development",106400.02,"2020-07-09","Above 100K",1.0,"Temporary","Full Time","Chennai, India",6],["SQ02035","Anni","Izzard","Male","Human Resources",103494.94,"2018-06-05","Above 100K",1.0,"Permanent","Full Time","Remote",9],["SQ00286","Ilesh","Dasgupta","Female","Legal",61213.01,"2021-06-18","50 - 100K",1.0,"Permanent","Full Time","Chennai, India",5],["TN02205","Madhumati","Gazala Soumitra","Male","Research and Development",69709.51,"2019-01-07","50 - 100K",1.0,"Permanent","Full Time","Hyderabad, India",8],["VT00740","Chitrasen","Laul","Female","Research and Development",46751.7,"2020-01-13","50 - 100K",1.0,"Fixed Term","Full Time","Hyderabad, India",7],["PR01476","Jaishree","Atasi Yavatkar","Male","Services",77096.05,"2018-04-27","50 - 100K",1.0,"Permanent","Full Time","Chennai, India",9],["SQ03112","Kantimoy","Pritish","Male","Product Management",77743.15,"2020-03-30","50 - 100K",1.0,"Permanent","Full Time","Chennai, India",7],["PR01943","Rameshwari","Chikodi","Male","Human Resources",48525.71,"2018-06-13","50 - 100K",1.0,"Permanent","Full Time","Hyderabad, India",8],["VT04350","Lalit","Kothari","Male","Business Development",106400.02,"2020-07-09","Above 100K",1.0,"Temporary","Full Time","Chennai, India",6],["VT01996","Hali","Behnecke","Male","Human Resources",65569.36,"2018-07-12","50 - 100K",1.0,"Fixed Term","Full Time","Auckland, New Zealand",8],["SQ01998","Sahas","Sanabhi Shrikant","Male","Product Management",40445.29,"2021-07-16","50 - 100K",1.0,"Permanent","Full Time","Chennai, India",5],["SQ02624","Gwenneth","Fealey","Female","Engineering",114772.32,"2021-02-24","Above 100K",1.0,"Permanent","Full Time","Columbus, USA",6],["SQ02565","Konstantin","Timblett","Female","Training",56253.81,"2021-08-13","50 - 100K",1.0,"Permanent","Full Time","Auckland, New Zealand",5],["SQ02582","Kaishori","Harathi Kateel","Female","Product Management",51798.25,"2019-07-19","50 - 100K",1.0,"Permanent","Full Time","Hyderabad, India",7],["TN02397","Mendel","Gentsch","Male","Human Resources",28329.77,"2018-10-29","50 - 100K",1.0,"Permanent","Full Time","Seattle, USA",8],["TN04265","Rushil","Kripa","Female","Training",93964.3,"2021-09-15","50 - 100K",0.4,"Fixed Term","Part Time","Hyderabad, India",5],["TN02204","Aldrich","Glenny","Male","Business Development",90884.32,"2020-07-27","50 - 100K",0.5,"Permanent","Part Time","Columbus, USA",6],["PR01306","Patti","Dradey","Male","Services",84742.86,"2020-09-24","50 - 100K",1.0,"Permanent","Full Time","Auckland, New Zealand",6],["VT03771","Marjie","Bamford","Male","Sales",80772.92,"2020-11-02","50 - 100K",1.0,"Temporary","Full Time","Remote",6],["SQ04613","Sarojini","Naueshwara","Female","Human Resources",85264.38,"2018-04-30","50 - 100K",1.0,"Permanent","Full Time","Chennai, India",9],["PR02436","Marmaduke","Worssam","Female","Engineering",78378.2,"2018-12-31","50 - 100K",0.4,"Permanent","Part Time","Remote",8],["VT00534","Roselle","Wandrach","Male","Sales",91314.75,"2020-04-10","50 - 100K",1.0,"Fixed Term","Full Time","Seattle, USA",7],["PR03804","Sartaj","Probal","Male","Legal",66572.58,"2020-12-28","50 - 100K",1.0,"Permanent","Full Time","Chennai, India",6],["TN01396","Koral","Gerriet","Male","Support",30077.45,"2019-01-09","50 - 100K",1.0,"Permanent","Full Time","Wellington, New Zealand",8],["TN02377","Anjela","Spancock","NA","Accounting",98012.63,"2019-11-11","50 - 100K",1.0,"Permanent","Full Time","Remote",7],["PR03532","Crawford","Scad","Male","Human Resources",72876.91,"2020-01-07","50 - 100K",1.0,"Permanent","Full Time","Remote",7],["TN02988","Mahindra","Sreedharan","Male","Engineering",92943.89,"2021-11-10","50 - 100K",1.0,"Permanent","Full Time","Hyderabad, India",5],["VT04905","Suchira","Bhanupriya Tapti","Female","Human Resources",29808.07,"2018-07-10","50 - 100K",0.3,"Temporary","Part Time","Hyderabad, India",8],["PR04366","Carry","Loblie","Female","Sales",47551.89,"2019-01-03","50 - 100K",1.0,"Permanent","Full Time","Auckland, New Zealand",8],["TN03032","Fullara","Sushanti Mokate","Female","Research and Development",39700.82,"2021-01-07","50 - 100K",0.8,"Permanent","Part Time","Chennai, India",6],["TN04775","Hridaynath","Tendulkar","Female","Legal",31089.22,"2019-11-07","50 - 100K",1.0,"Fixed Term","Full Time","Chennai, India",7],["SQ03625","Fidela","Artis","Female","Sales",78020.39,"2020-03-09","50 - 100K",1.0,"Permanent","Full Time","Remote",7]];
+const COLS=['id','first','last','gender','dept','salary','start','grade','fte','etype','wtype','loc','years'];
+const ROWS=DATA.map(r=>{const o={};COLS.forEach((c,i)=>o[c]=r[i]);o.year=+o.start.slice(0,4);return o;});
+const uniq=k=>[...new Set(ROWS.map(r=>r[k]))].sort();
+const F={dept:'',loc:'',etype:'',wtype:''};
+const SEL={dept:'f-dept',loc:'f-loc',etype:'f-etype',wtype:'f-wtype'};
+const ALL={dept:'All departments',loc:'All locations',etype:'All employee types',wtype:'All work types'};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+const fmtM=n=>(n/1e6).toFixed(2)+'M';
+const pct=n=>(n*100).toFixed(0)+'%';
+const sum=a=>a.reduce((x,y)=>x+y,0);
+const avg=a=>a.length?sum(a)/a.length:0;
+function group(rows,key){const m=new Map();rows.forEach(r=>{const k=typeof key==='function'?key(r):r[key];if(!m.has(k))m.set(k,[]);m.get(k).push(r);});return m;}
+
+function hbars(items,opt={}){
+  const f=opt.fmt||fmt, m=Math.max(...items.map(i=>i.value),1);
+  return items.map(i=>`<div class="hbrow" data-tip="${esc(i.tip||(i.label+': '+f(i.value)))}"><span class="hbl" title="${esc(i.label)}">${esc(i.label)}</span><span class="hbt"><span class="hbb" style="width:${i.value/m*100}%;background:var(--c1)"></span></span><span class="hbv">${f(i.value)}</span></div>`).join('');
+}
+function cols(items,opt={}){
+  const f=opt.fmt||fmt, m=Math.max(...items.map(i=>i.value),1);
+  return `<div class="cols">`+items.map(i=>{const h=i.value/m*100;return `<div class="col" data-tip="${esc(i.tip||(i.label+': '+f(i.value)))}"><div class="cp"><span class="cv" style="bottom:calc(${h}% + 3px)">${f(i.value)}</span><span class="cb" style="height:${h}%"></span></div><span class="cl">${esc(i.label)}</span></div>`;}).join('')+`</div>`;
+}
+const CAT=[['var(--c1)','var(--on1)'],['var(--c2)','var(--on2)'],['var(--c3)','var(--on3)']];
+function legend(cats){return `<div class="legend">`+cats.map((c,i)=>`<span><i style="background:${CAT[i][0]}"></i>${esc(c)}</span>`).join('')+`</div>`;}
+function stack(rows,groupKey,catKey,cats,order){
+  const g=group(rows,groupKey);
+  const keys=order||[...g.keys()].sort();
+  return legend(cats)+keys.filter(k=>g.has(k)).map(k=>{
+    const rs=g.get(k), n=rs.length;
+    const segs=cats.map((c,i)=>{const x=rs.filter(r=>r[catKey]===c).length;if(!x)return '';const p=x/n*100;
+      return `<div class="seg" style="width:${p}%;background:${CAT[i][0]};color:${CAT[i][1]}" data-tip="${esc(k+' · '+c+': '+x+' of '+n+' ('+p.toFixed(0)+'%)')}">${p>=11?p.toFixed(0)+'%':''}</div>`;}).join('');
+    return `<div class="srow"><span class="hbl" title="${esc(k)} (${n})">${esc(k)} <span style="color:var(--muted)">${n}</span></span><div class="strack">${segs}</div></div>`;
+  }).join('');
+}
+const card=(t,d,body,cls='')=>`<div class="card ${cls}"><h3>${t}</h3><div class="d">${d}</div>${body}</div>`;
+const sortDesc=(arr)=>arr.sort((a,b)=>b.value-a.value);
+
+function current(){return ROWS.filter(r=>(!F.dept||r.dept===F.dept)&&(!F.loc||r.loc===F.loc)&&(!F.etype||r.etype===F.etype)&&(!F.wtype||r.wtype===F.wtype));}
+
+function overview(R){
+  const n=R.length, sal=R.map(r=>r.salary), perm=R.filter(r=>r.etype==='Permanent').length;
+  const hi=R.filter(r=>r.salary>100000).length;
+  const kp=[['Headcount',fmt(n),'employee records'],['FTE-adjusted',(sum(R.map(r=>r.fte))).toFixed(1),'sum of FTE'],['Average salary',fmt(avg(sal)),'per record'],['Total salary',fmtM(sum(sal)),'all records'],['Permanent',pct(perm/n),perm+' of '+n],['Above 100K',fmt(hi),pct(hi/n)+' of staff']];
+  const kh=`<div class="kpis">`+kp.map(k=>`<div class="kpi"><div class="k">${k[0]}</div><div class="v">${k[1]}</div><div class="n">${k[2]}</div></div>`).join('')+`</div>`;
+  const byD=[...group(R,'dept')].map(([k,v])=>({label:k,value:v.length,avg:avg(v.map(r=>r.salary))}));
+  const hc=sortDesc(byD.map(x=>({label:x.label,value:x.value})));
+  const av=sortDesc(byD.map(x=>({label:x.label,value:x.avg,tip:x.label+': average salary '+fmt(x.avg)+' ('+x.value+' staff)'})));
+  const L=[];
+  if(byD.length>1){const a=av[0],b=av[av.length-1];L.push(`<b>${esc(a.label)}</b> has the highest average salary (${fmt(a.value)}); <b>${esc(b.label)}</b> has the lowest (${fmt(b.value)}).`);L.push(`<b>${esc(hc[0].label)}</b> is the largest department with ${hc[0].value} people.`);}
+  const locs=sortDesc([...group(R,'loc')].map(([k,v])=>({label:k,value:v.length})));
+  if(locs.length>1)L.push(`<b>${esc(locs[0].label)}</b> is the most common work location (${locs[0].value} people, ${pct(locs[0].value/n)}).`);
+  L.push(`${pct(perm/n)} of staff are permanent; ${pct(R.filter(r=>r.wtype==='Part Time').length/n)} work part time.`);
+  const et=['Permanent','Fixed Term','Temporary'];
+  const yrs=[...group(R,'year')].sort((a,b)=>a[0]-b[0]).map(([k,v])=>({label:String(k),value:v.length}));
+  return kh+`<div class="insights"><h2>What the data says</h2><ul>${L.map(x=>`<li>${x}</li>`).join('')}</ul></div>`+
+  `<div class="grid">`+
+  card('Headcount by department','Number of employee records',hbars(hc))+
+  card('Average salary by department','Mean of the Salary column',hbars(av))+
+  card('Employment type and work type','Share of employee records',stack(R.map(r=>({...r,all:'Employment type'})),'all','etype',et)+'<div style="height:14px"></div>'+stack(R.map(r=>({...r,all:'Work type'})),'all','wtype',['Full Time','Part Time']))+
+  card('Hires by start year','Employees by Start Date year',cols(yrs))+
+  `</div>`;
+}
+
+function pay(R){
+  const bins=[];for(let i=0;i<10;i++)bins.push({label:i===9?'110K+':(20+i*10)+'–'+(30+i*10)+'K',value:0,lo:20+i*10});
+  R.forEach(r=>{let i=Math.floor(r.salary/10000)-2;i=Math.max(0,Math.min(9,i));bins[i].value++;});
+  const gen=sortDesc([...group(R,'gender')].map(([k,v])=>({label:k,value:avg(v.map(r=>r.salary)),tip:k+': average salary '+fmt(avg(v.map(r=>r.salary)))+' ('+v.length+' staff)'})));
+  const et=sortDesc([...group(R,'etype')].map(([k,v])=>({label:k,value:avg(v.map(r=>r.salary)),tip:k+': average '+fmt(avg(v.map(r=>r.salary)))+' ('+v.length+' staff)'})));
+  const hi=sortDesc([...group(R.filter(r=>r.salary>100000),'dept')].map(([k,v])=>({label:k,value:v.length})));
+  const top=[...R].sort((a,b)=>b.salary-a.salary).slice(0,10);
+  const tbl=`<div class="tw"><table><thead style="cursor:default"><tr><th>Name</th><th>Department</th><th>Location</th><th class="num">Salary</th></tr></thead><tbody>`+top.map(r=>`<tr><td>${esc(r.first+' '+r.last)}</td><td>${esc(r.dept)}</td><td>${esc(r.loc)}</td><td class="num">${fmt(r.salary)}</td></tr>`).join('')+`</tbody></table></div>`;
+  return `<div class="grid">`+
+  card('Salary distribution','Employees per 10K salary band',cols(bins),'wide')+
+  card('Average salary by gender','Gender as recorded; NA means not provided',hbars(gen))+
+  card('Average salary by employment type','Mean of the Salary column',hbars(et))+
+  card('Employees above 100K by department','Count of records with Salary over 100,000',hi.length?hbars(hi):'<div class="empty">No salaries above 100K in this selection</div>')+
+  card('Top 10 salaries','Highest paid records in the selection',tbl)+
+  `</div>`;
+}
+
+function workforce(R){
+  const ord=sortDesc([...group(R,'dept')].map(([k,v])=>({label:k,value:v.length}))).map(x=>x.label);
+  const fte=sortDesc([...group(R,'dept')].map(([k,v])=>({label:k,value:sum(v.map(r=>r.fte)),tip:k+': '+sum(v.map(r=>r.fte)).toFixed(1)+' FTE across '+v.length+' people'})));
+  const ten=[5,6,7,8,9].map(y=>({label:y+' yrs',value:R.filter(r=>r.years===y).length}));
+  return `<div class="grid">`+
+  card('Employment type by department','Share of each department (number of people shown after the name)',stack(R,'dept','etype',['Permanent','Fixed Term','Temporary'],ord))+
+  card('Full time and part time by department','Share of each department',stack(R,'dept','wtype',['Full Time','Part Time'],ord))+
+  card('Gender mix by department','Gender as recorded; NA means not provided',stack(R,'dept','gender',['Female','Male','NA'],ord))+
+  card('FTE-adjusted headcount','Sum of FTE per department (part-timers count as a fraction)',hbars(fte,{fmt:v=>v.toFixed(1)}))+
+  card('Tenure','Employees by Total Years value',cols(ten),'wide')+
+  `</div>`;
+}
+
+function locations(R){
+  const ls=[...group(R,'loc')];
+  const hc=sortDesc(ls.map(([k,v])=>({label:k,value:v.length})));
+  const av=sortDesc(ls.map(([k,v])=>({label:k,value:avg(v.map(r=>r.salary)),tip:k+': average salary '+fmt(avg(v.map(r=>r.salary)))+' ('+v.length+' staff)'})));
+  const ord=hc.map(x=>x.label);
+  const yrs=[...group(R,'year')].sort((a,b)=>a[0]-b[0]).map(([k,v])=>({label:String(k),value:v.length}));
+  const ct=[...group(R,r=>r.loc.split(',').pop().trim())].map(([k,v])=>({label:k,value:v.length}));
+  return `<div class="grid">`+
+  card('Headcount by work location','Remote counted as its own location',hbars(hc))+
+  card('Average salary by work location','Mean of the Salary column',hbars(av))+
+  card('Employment type by location','Share of each location',stack(R,'loc','etype',['Permanent','Fixed Term','Temporary'],ord))+
+  card('Hires by start year','Employees by Start Date year',cols(yrs))+
+  `</div>`;
+}
+
+let sortK='salary',sortDir=-1,q='';
+function dataView(R){
+  const heads=[['id','Emp ID'],['first','First name'],['last','Last name'],['gender','Gender'],['dept','Department'],['salary','Salary',1],['start','Start date'],['grade','Pay grade'],['fte','FTE',1],['etype','Employee type'],['wtype','Work type'],['loc','Location'],['years','Years',1]];
+  let rs=R.filter(r=>!q||Object.values(r).join(' ').toLowerCase().includes(q));
+  rs=[...rs].sort((a,b)=>{const x=a[sortK],y=b[sortK];return (x>y?1:x<y?-1:0)*sortDir;});
+  return `<div class="tools"><input type="search" id="q" placeholder="Search name, ID, department…" aria-label="Search the data table" value="${esc(q)}"><span class="count">${rs.length} rows. Click a column heading to sort.</span></div>
+  <div class="card" style="padding:0"><div class="tw dt"><table><thead><tr>${heads.map(h=>`<th class="${h[2]?'num':''}" data-s="${h[0]}">${h[1]}${sortK===h[0]?(sortDir>0?' ▲':' ▼'):''}</th>`).join('')}</tr></thead><tbody>${rs.map(r=>`<tr>${heads.map(h=>`<td class="${h[2]?'num':''}">${h[0]==='salary'?fmt(r.salary):esc(r[h[0]])}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`;
+}
+
+
+const DEPT_ORDER=['Engineering','Business Development','Services','Training','Support','Marketing','Research and Development','Human Resources','Accounting','Sales','Product Management','Legal'];
+function summary(R){
+  const g=group(R,'dept');
+  const keys=DEPT_ORDER.filter(k=>g.has(k));
+  const line=(k,rs)=>({k,n:rs.length,tot:sum(rs.map(r=>r.salary)),av:avg(rs.map(r=>r.salary)),perm:rs.filter(r=>r.etype==='Permanent').length,hi:rs.filter(r=>r.salary>100000).length});
+  const L=keys.map(k=>line(k,g.get(k))), T=line('Total',R);
+  const row=(x,b)=>`<tr${b?' style="font-weight:600"':''}><td>${esc(x.k)}</td><td class="num">${x.n}</td><td class="num">${fmt(x.tot)}</td><td class="num">${fmt(x.av)}</td><td class="num">${x.perm}</td><td class="num">${x.hi}</td></tr>`;
+  return card('Department summary','Headcount, payroll and high earners per department. Salary in the source currency units.',`<div class="tw"><table><thead style="cursor:default"><tr><th>Department</th><th class="num">Headcount</th><th class="num">Total salary</th><th class="num">Average salary</th><th class="num">Permanent headcount</th><th class="num">Salary above 100K</th></tr></thead><tbody>${L.map(x=>row(x)).join('')}${row(T,1)}</tbody></table></div>`);
+}
+function high(R){
+  const H=R.filter(r=>r.salary>100000).sort((a,b)=>b.salary-a.salary);
+  if(!H.length)return '<div class="empty">No salaries above 100K in this selection</div>';
+  const ids=group(H,'id');const shared=[...ids.values()].filter(v=>v.length>1).length;
+  const heads=[['id','Emp ID'],['first','First name'],['last','Last name'],['gender','Gender'],['dept','Department'],['salary','Salary',1],['start','Start date'],['grade','Pay grade'],['fte','FTE',1],['etype','Employee type'],['wtype','Work type'],['loc','Location'],['years','Years',1]];
+  const note=shared?` ${shared} Emp ID${shared>1?'s are':' is'} shared by two people with identical pay and start date.`:'';
+  return card('All employees with salary above 100K',`${H.length} records, highest first.${note}`,`<div class="tw dt"><table><thead style="cursor:default"><tr>${heads.map(h=>`<th class="${h[2]?'num':''}">${h[1]}</th>`).join('')}</tr></thead><tbody>${H.map(r=>`<tr>${heads.map(h=>`<td class="${h[2]?'num':''}">${h[0]==='salary'?fmt(r.salary):esc(r[h[0]])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`);
+}
+const VIEWS={overview,pay,workforce,locations,summary,high,data:dataView};
+let view=(location.hash||'#overview').slice(1);
+if(!VIEWS[view])view='overview';
+function render(){
+  const R=current();
+  $('#count').innerHTML=`Showing <b>${R.length}</b> of <b>${ROWS.length}</b> employee records`;
+  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===view));
+  Object.keys(VIEWS).forEach(v=>{const el=$('#v-'+v);el.classList.toggle('on',v===view);});
+  const el=$('#v-'+view);
+  el.innerHTML=R.length?VIEWS[view](R):'<div class="empty">No employees match these filters. Try resetting them.</div>';
+  if(view==='data'){const qi=$('#q');if(qi)qi.addEventListener('input',e=>{q=e.target.value.toLowerCase();const pos=e.target.selectionStart;render();const n=$('#q');n.focus();n.setSelectionRange(pos,pos);});
+    el.querySelectorAll('th[data-s]').forEach(th=>th.addEventListener('click',()=>{const k=th.dataset.s;if(sortK===k)sortDir*=-1;else{sortK=k;sortDir=1;}render();}));}
+}
+Object.keys(SEL).forEach(k=>{const s=$('#'+SEL[k]);s.innerHTML=`<option value="">${ALL[k]}</option>`+uniq(k).map(v=>`<option>${esc(v)}</option>`).join('');s.addEventListener('change',()=>{F[k]=s.value;render();});});
+$('#reset').addEventListener('click',()=>{Object.keys(F).forEach(k=>{F[k]='';$('#'+SEL[k]).value='';});render();});
+document.querySelectorAll('#tabs button').forEach(b=>b.addEventListener('click',()=>{view=b.dataset.v;try{history.replaceState(null,'','#'+view);}catch(e){}render();}));
+window.addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(VIEWS[v]){view=v;render();}});
+
+const tip=$('#tip');
+function showTip(e){const t=e.target.closest('[data-tip]');if(!t){tip.classList.remove('on');return;}
+  tip.textContent=t.dataset.tip;tip.classList.add('on');
+  const w=tip.offsetWidth,h=tip.offsetHeight;let x=e.clientX+12,y=e.clientY+14;
+  if(x+w>innerWidth-8)x=e.clientX-w-12;if(y+h>innerHeight-8)y=e.clientY-h-12;tip.style.left=Math.max(8,x)+'px';tip.style.top=Math.max(8,y)+'px';}
+document.addEventListener('mousemove',showTip);document.addEventListener('click',showTip);
+document.addEventListener('mouseleave',()=>tip.classList.remove('on'));
+render();
+</script>
