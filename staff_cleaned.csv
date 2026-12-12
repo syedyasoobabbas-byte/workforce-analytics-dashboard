@@ -1,0 +1,240 @@
+Emp ID,First Name,Last Name,Gender,Department,Salary,Start Date,Pay Grade,FTE,Employee type,Work Type,Work location,Total Years
+PR00147,Minerva,Ricardot,Male,Engineering,120000.0,2018-11-12,Above 100K,1.0,Permanent,Full Time,Remote,8
+PR04686,Oona,Donan,Female,Business Development,98000.0,2019-09-02,50 - 100K,0.9,Permanent,Part Time,"Seattle, USA",7
+SQ04612,Mick,Spraberry,Female,Services,120000.0,2020-03-12,Above 100K,0.9,Permanent,Part Time,Remote,7
+VT01803,Freddy,Linford,Female,Training,93128.34,2018-03-05,50 - 100K,1.0,Fixed Term,Full Time,"Seattle, USA",9
+TN02749,Parasuramudu,Jamakayala,Female,Training,57002.02,2018-04-02,50 - 100K,0.7,Permanent,Part Time,"Hyderabad, India",9
+SQ00144,Collen,Dunbleton,Male,Engineering,118976.16,2020-10-16,Above 100K,1.0,Permanent,Full Time,"Wellington, New Zealand",6
+PR04601,Yedukondalu,Panditula,NA,Support,104802.63,2021-11-02,Above 100K,1.0,Permanent,Full Time,"Hyderabad, India",5
+SQ01854,Jessica,Callcott,Female,Marketing,66017.18,2019-06-27,50 - 100K,0.9,Permanent,Part Time,Remote,7
+SQ00612,Leena,Bruckshaw,Male,Research and Development,74279.01,2019-01-01,50 - 100K,1.0,Permanent,Full Time,"Wellington, New Zealand",8
+PR00419,Billi,Fellgate,Female,Business Development,68980.52,2019-01-29,50 - 100K,0.8,Permanent,Part Time,Remote,8
+VT00578,Magnum,Locksley,Female,Services,42314.39,2021-10-18,50 - 100K,1.0,Fixed Term,Full Time,Remote,5
+TN01281,Cletus,McGarahan,Female,Engineering,114425.19,2020-01-27,Above 100K,1.0,Permanent,Full Time,"Wellington, New Zealand",7
+PR04473,Wyn,Treadger,Female,Business Development,69192.85,2021-04-19,50 - 100K,1.0,Permanent,Full Time,"Columbus, USA",6
+VT02417,Evangelina,Lergan,Male,Support,61214.26,2018-03-12,50 - 100K,1.0,Temporary,Full Time,"Auckland, New Zealand",9
+SQ00691,Verla,Timmis,Male,Support,54137.05,2019-10-25,50 - 100K,1.0,Permanent,Full Time,Remote,7
+TN00214,Devsena,Veluvalapalli,Female,Training,37902.35,2019-12-24,50 - 100K,1.0,Permanent,Full Time,"Chennai, India",7
+VT02539,Devinne,Tuny,Male,Engineering,39969.72,2018-12-10,50 - 100K,1.0,Temporary,Full Time,"Columbus, USA",8
+SQ04598,Pearla,Beteriss,Male,Services,69913.39,2019-04-29,50 - 100K,1.0,Permanent,Full Time,Remote,8
+TN00464,Gopal,Venkata,Male,Research and Development,52748.63,2020-01-27,50 - 100K,1.0,Permanent,Full Time,"Chennai, India",7
+PR00893,Vasavi,Veeravasarapu,Male,Human Resources,50310.09,2021-03-30,50 - 100K,0.4,Permanent,Part Time,"Hyderabad, India",6
+PR00882,Jill,Shipsey,Male,Accounting,52963.65,2021-04-02,50 - 100K,0.3,Permanent,Part Time,"Columbus, USA",6
+PR03445,Myrle,Prandoni,Male,Sales,62195.47,2021-08-26,50 - 100K,1.0,Permanent,Full Time,Remote,5
+TN03416,Seward,Kubera,Male,Engineering,43329.22,2019-12-10,50 - 100K,0.5,Fixed Term,Part Time,Remote,7
+TN00890,Mayur,Kousika,Female,Training,71570.99,2021-02-22,50 - 100K,0.5,Permanent,Part Time,"Hyderabad, India",6
+VT04137,Marissa,Infante,NA,Training,78840.23,2019-06-17,50 - 100K,1.0,Temporary,Full Time,Remote,7
+PR02603,Dinanath,Simhambhatla,Female,Human Resources,61994.76,2019-11-25,50 - 100K,0.3,Permanent,Part Time,"Hyderabad, India",7
+PR03158,Danica,Nayshe,Female,Services,89690.38,2018-04-16,50 - 100K,1.0,Permanent,Full Time,"Wellington, New Zealand",9
+PR02288,Althea,Bronger,Male,Product Management,104335.04,2020-02-13,Above 100K,1.0,Permanent,Full Time,"Columbus, USA",7
+VT03849,Leonidas,Cavaney,Male,Accounting,52246.29,2019-04-18,50 - 100K,1.0,Temporary,Full Time,"Wellington, New Zealand",8
+SQ01395,Dennison,Crosswaite,Male,Legal,90697.67,2021-01-25,50 - 100K,0.8,Permanent,Part Time,"Seattle, USA",6
+SQ02559,Aldrich,Glenny,Male,Business Development,90884.32,2019-12-27,50 - 100K,1.0,Permanent,Full Time,"Columbus, USA",7
+VT04627,Yvette,Bett,Male,Human Resources,76320.44,2021-07-06,50 - 100K,0.8,Temporary,Part Time,Remote,5
+VT03537,Renaldo,Thomassin,Male,Business Development,73360.38,2020-05-21,50 - 100K,1.0,Temporary,Full Time,Remote,7
+PR01662,Genevra,Friday,Female,Research and Development,50449.46,2018-11-14,50 - 100K,0.8,Permanent,Part Time,"Auckland, New Zealand",8
+VT02313,Thekla,Lynnett,Male,Training,53949.26,2019-12-09,50 - 100K,1.0,Temporary,Full Time,"Columbus, USA",7
+SQ01620,Westbrook,Brandino,Male,Legal,113616.23,2018-06-04,Above 100K,1.0,Permanent,Full Time,Remote,9
+VT04681,Nickolai,Artin,Female,Product Management,110906.35,2018-11-30,Above 100K,1.0,Temporary,Full Time,"Wellington, New Zealand",8
+TN04246,Shaylyn,Ransbury,Female,Support,100371.31,2020-08-24,Above 100K,0.8,Fixed Term,Part Time,"Auckland, New Zealand",6
+TN02570,Grady,Rochelle,Female,Accounting,69163.39,2018-10-24,50 - 100K,1.0,Permanent,Full Time,Remote,8
+VT02801,Shellysheldon,Mahady,Male,Training,114691.03,2020-07-27,Above 100K,1.0,Temporary,Full Time,"Wellington, New Zealand",6
+SQ01177,Nazeer,Basha Mustafa,Male,Human Resources,86556.96,2020-09-30,50 - 100K,1.0,Permanent,Full Time,"Hyderabad, India",6
+VT01740,Ginger,Myott,Female,Services,31172.77,2019-07-19,50 - 100K,1.0,Fixed Term,Full Time,Remote,7
+TN01876,Aileen,McCritchie,Male,Business Development,80169.42,2020-08-10,50 - 100K,1.0,Permanent,Full Time,"Auckland, New Zealand",6
+VT03988,Venkat,Kodi,Female,Support,58935.92,2019-09-09,50 - 100K,1.0,Temporary,Full Time,"Hyderabad, India",7
+TN00227,Raghuveer,Yettugunna,Female,Support,63555.73,2020-11-24,50 - 100K,1.0,Permanent,Full Time,"Chennai, India",6
+VT01092,Tabby,Astall,Male,Accounting,57419.35,2018-07-24,50 - 100K,1.0,Fixed Term,Full Time,"Auckland, New Zealand",8
+TN03169,Doe,Clubley,Female,Product Management,67818.14,2018-11-02,50 - 100K,0.6,Fixed Term,Part Time,Remote,8
+SQ01402,Sahaj,Jonnalagadda,Female,Engineering,44403.77,2018-11-12,50 - 100K,1.0,Permanent,Full Time,"Hyderabad, India",8
+SQ00360,Orlando,Gorstidge,Male,Marketing,40753.54,2018-02-21,50 - 100K,0.6,Permanent,Part Time,"Wellington, New Zealand",9
+PR02208,Gowri,Sankar Chakrala,Female,Training,102934.09,2021-04-29,Above 100K,1.0,Permanent,Full Time,"Hyderabad, India",6
+SQ01637,Joaquin,McVitty,Male,Sales,68860.4,2019-02-12,50 - 100K,0.4,Permanent,Part Time,"Columbus, USA",8
+TN03210,Suman,Katte,Male,Training,79567.69,2018-06-21,50 - 100K,1.0,Fixed Term,Full Time,"Chennai, India",8
+PR03844,Brose,MacCorkell,Female,Human Resources,35943.62,2020-09-04,50 - 100K,1.0,Permanent,Full Time,"Columbus, USA",6
+VT04093,Prasanna,Lakshmi Payasam,Female,Training,116767.63,2020-04-28,Above 100K,0.4,Temporary,Part Time,"Chennai, India",7
+SQ02246,Matias,Cormack,Male,Research and Development,85455.53,2020-01-09,50 - 100K,1.0,Permanent,Full Time,"Wellington, New Zealand",7
+TN03032,Jaipal,Potanapudi,Female,Research and Development,39700.82,2021-01-07,50 - 100K,0.8,Permanent,Part Time,"Chennai, India",6
+SQ00914,Duran,Appala,Female,Product Management,38438.24,2020-05-11,50 - 100K,1.0,Permanent,Full Time,"Chennai, India",7
+SQ02525,Mickie,Dagwell,Male,Engineering,50855.53,2021-01-25,50 - 100K,1.0,Permanent,Full Time,"Wellington, New Zealand",6
+PR02782,Isaak,Rawne,Male,Marketing,37362.3,2019-06-26,50 - 100K,1.0,Permanent,Full Time,"Auckland, New Zealand",7
+TN03331,Crawford,Scad,Male,Human Resources,72876.91,2019-05-27,50 - 100K,0.4,Fixed Term,Part Time,"Auckland, New Zealand",8
+VT01249,Brendan,Edgeller,Female,Legal,31042.51,2021-10-04,50 - 100K,0.3,Fixed Term,Part Time,Remote,5
+PR00576,Lalitchandra,Vadali,Female,Legal,63705.4,2019-08-05,50 - 100K,1.0,Permanent,Full Time,"Hyderabad, India",7
+VT02260,Rhiamon,Mollison,Female,Research and Development,59434.18,2020-04-10,50 - 100K,1.0,Temporary,Full Time,"Seattle, USA",7
+TN02883,John,Joseph,Female,Sales,84762.76,2018-08-20,50 - 100K,1.0,Permanent,Full Time,"Hyderabad, India",8
+SQ03024,Inge,Creer,Female,Services,69057.32,2018-10-17,50 - 100K,1.0,Permanent,Full Time,"Wellington, New Zealand",8
+TN04428,Tadio,Audritt,NA,Human Resources,99448.78,2019-01-08,50 - 100K,1.0,Fixed Term,Full Time,"Wellington, New Zealand",8
+SQ03350,Felice,McMurty,Female,Product Management,66865.49,2019-02-18,50 - 100K,1.0,Permanent,Full Time,"Seattle, USA",8
+VT03421,Alic,Bagg,Male,Legal,113747.56,2021-03-15,Above 100K,0.7,Temporary,Part Time,"Columbus, USA",6
+PR01346,Adolph,McNalley,Male,Business Development,85918.61,2018-02-05,50 - 100K,1.0,Permanent,Full Time,"Columbus, USA",9
+VT02118,Oorjit,Nandanavanam,Female,Engineering,51165.37,2021-02-10,50 - 100K,1.0,Fixed Term,Full Time,"Hyderabad, India",6
+TN02496,Ponnan,Delhi,NA,Human Resources,67957.9,2018-11-26,50 - 100K,1.0,Permanent,Full Time,"Chennai, India",8
+VT02491,Alexis,Gotfrey,Male,Engineering,114465.93,2018-07-10,Above 100K,1.0,Temporary,Full Time,"Wellington, New Zealand",8
+PR03980,Kath,Bletsoe,Male,Marketing,65699.02,2020-04-30,50 - 100K,1.0,Permanent,Full Time,"Columbus, USA",7
+VT03307,Tallie,Chaikovski,Male,Sales,83191.95,2019-08-23,50 - 100K,0.6,Temporary,Part Time,Remote,7
+TN04058,Subbarao,Malladi,Male,Product Management,106775.14,2019-04-08,Above 100K,1.0,Fixed Term,Full Time,"Hyderabad, India",8
+VT03993,Dulce,Colbeck,Male,Human Resources,83396.5,2021-03-30,50 - 100K,1.0,Temporary,Full Time,"Auckland, New Zealand",6
+VT02663,Sravanthi,Chalaki,Male,Legal,28481.16,2021-02-01,50 - 100K,1.0,Temporary,Full Time,"Chennai, India",6
+PR03034,Sreenivasa,Naik Gudiwada,Male,Sales,32192.15,2021-10-04,50 - 100K,1.0,Permanent,Full Time,"Hyderabad, India",5
+PR01159,Mollie,Hanway,Male,Engineering,112645.99,2019-10-21,Above 100K,0.6,Permanent,Part Time,"Seattle, USA",7
+SQ03476,Ramalingam,Kothapeta,NA,Accounting,107107.6,2018-08-13,Above 100K,0.9,Permanent,Part Time,"Chennai, India",8
+PR04380,Van,Tuxwell,Female,Business Development,80695.74,2019-11-18,50 - 100K,0.8,Permanent,Part Time,"Columbus, USA",7
+TN00182,Camilla,Castle,Female,Product Management,75475.93,2019-11-25,50 - 100K,1.0,Permanent,Full Time,Remote,7
+VT01523,Charmane,Heistermann,Female,Business Development,86558.58,2020-02-26,50 - 100K,1.0,Fixed Term,Full Time,Remote,7
+PR00916,Inger,Chapelhow,Female,Research and Development,84309.95,2021-11-01,50 - 100K,1.0,Permanent,Full Time,Remote,5
+PR01211,Enoch,Dowrey,Male,Accounting,91645.04,2021-01-27,50 - 100K,1.0,Permanent,Full Time,"Auckland, New Zealand",6
+VT01684,Audry,Yu,Female,Training,101187.36,2018-06-07,Above 100K,1.0,Fixed Term,Full Time,"Columbus, USA",9
+TN04740,Tristam,Cuming,Female,Support,104038.9,2019-12-16,Above 100K,1.0,Fixed Term,Full Time,Remote,7
+TN03575,Janina,Wolverson,Female,Research and Development,99683.67,2019-02-04,50 - 100K,1.0,Fixed Term,Full Time,"Seattle, USA",8
+VT04984,Dell,Molloy,Male,Engineering,47362.62,2020-05-22,50 - 100K,1.0,Temporary,Full Time,Remote,7
+PR00095,Devrat,Damarsingh,Female,Business Development,70649.46,2020-01-13,50 - 100K,1.0,Permanent,Full Time,"Hyderabad, India",7
+SQ03546,Amlankusum,Rajabhushan,Female,Legal,75733.74,2021-07-05,50 - 100K,1.0,Permanent,Full Time,"Hyderabad, India",5
+VT02374,Delphine,Jewis,Female,Accounting,71823.56,2018-10-01,50 - 100K,0.3,Temporary,Part Time,Remote,8
+SQ00450,Louise,Lamming,Female,Sales,41934.71,2020-04-22,50 - 100K,1.0,Permanent,Full Time,Remote,7
+PR03804,Pratigya,Rema,Male,Legal,66572.58,2020-12-28,50 - 100K,1.0,Permanent,Full Time,"Chennai, India",6
+SQ04488,Ramnath,Ravuri,Male,Marketing,76932.6,2019-01-28,50 - 100K,1.0,Permanent,Full Time,"Hyderabad, India",8
+TN00735,Caresa,Christer,Male,Support,59258.19,2018-12-18,50 - 100K,0.8,Permanent,Part Time,"Seattle, USA",8
+VT01893,Lindy,Guillet,Male,Training,112778.28,2018-05-30,Above 100K,1.0,Fixed Term,Full Time,Remote,9
+SQ02223,Pippy,Shepperd,Female,Accounting,44845.33,2018-06-26,50 - 100K,1.0,Permanent,Full Time,"Seattle, USA",8
+PR02010,Prerana,Nishita,Male,Product Management,115191.38,2020-06-22,Above 100K,1.0,Permanent,Full Time,"Hyderabad, India",6
+SQ00498,Amery,Ofer,Female,Legal,111049.84,2021-07-16,Above 100K,1.0,Permanent,Full Time,"Wellington, New Zealand",5
+PR02113,Beverie,Moffet,Female,Support,75974.99,2020-12-07,50 - 100K,1.0,Permanent,Full Time,Remote,6
+TN00727,Dulsea,Folkes,Female,Services,42161.77,2019-01-29,50 - 100K,1.0,Permanent,Full Time,"Auckland, New Zealand",8
+SQ01697,Makshi,Vinutha,Male,Business Development,71371.37,2018-10-19,50 - 100K,1.0,Permanent,Full Time,"Hyderabad, India",8
+SQ01519,Caron,Kolakovic,Male,Accounting,49915.14,2019-03-26,50 - 100K,1.0,Permanent,Full Time,Remote,8
+VT03500,Shiuli,Sapna,Male,Support,37062.1,2021-06-10,50 - 100K,1.0,Temporary,Full Time,"Chennai, India",5
+TN01210,Alyosha,Riquet,Male,Legal,89838.77,2019-05-17,50 - 100K,1.0,Permanent,Full Time,Remote,8
+SQ03321,Gradey,Litton,Female,Accounting,68887.84,2018-07-16,50 - 100K,1.0,Permanent,Full Time,Remote,8
+TN04058,Vasu,Nandin,Male,Product Management,106775.14,2019-04-08,Above 100K,1.0,Fixed Term,Full Time,"Hyderabad, India",8
+SQ00841,Bhuvan,Pals,Female,Services,89690.38,2018-04-23,50 - 100K,1.0,Permanent,Full Time,"Hyderabad, India",9
+SQ04603,Natalee,Craiker,Male,Product Management,111229.47,2018-10-29,Above 100K,1.0,Permanent,Full Time,Remote,8
+TN01028,Alicea,Pudsall,Male,Accounting,67633.85,2018-08-28,50 - 100K,1.0,Permanent,Full Time,"Columbus, USA",8
+VT04028,Michale,Rolf,Male,Services,111815.49,2020-03-05,Above 100K,0.7,Temporary,Part Time,Remote,7
+TN03068,Gumwant,Veera,Male,Business Development,39784.24,2018-12-31,50 - 100K,1.0,Fixed Term,Full Time,"Chennai, India",8
+VT03701,Narois,Motiwala,Female,Product Management,89829.33,2019-11-25,50 - 100K,1.0,Temporary,Full Time,"Chennai, India",7
+TN04101,Marline,Wahncke,Male,Legal,72843.23,2018-06-29,50 - 100K,1.0,Fixed Term,Full Time,"Wellington, New Zealand",8
+TN01632,Katya,Hundy,Male,Business Development,88511.17,2020-04-29,50 - 100K,1.0,Permanent,Full Time,"Columbus, USA",7
+PR01956,Jamesy,O'Ferris,Male,Accounting,36547.58,2018-11-12,50 - 100K,1.0,Permanent,Full Time,Remote,8
+PR02140,Anjushri,Chandiramani,Male,Accounting,95954.02,2019-04-12,50 - 100K,0.3,Permanent,Part Time,"Hyderabad, India",8
+SQ03626,Krishnakanta,Vellanki,Female,Training,95677.9,2021-07-19,50 - 100K,0.3,Permanent,Part Time,"Chennai, India",5
+VT01610,Dhruv,Manjunath,Female,Accounting,76303.82,2018-12-24,50 - 100K,1.0,Fixed Term,Full Time,"Hyderabad, India",8
+TN01340,Granny,Spencelayh,Male,Legal,99460.78,2020-05-05,50 - 100K,1.0,Permanent,Full Time,Remote,7
+TN00698,Barbara-anne,Kenchington,Female,Support,88034.67,2019-07-23,50 - 100K,1.0,Permanent,Full Time,Remote,7
+SQ00960,Calvin,O'Carroll,Female,Research and Development,44447.26,2020-01-16,50 - 100K,0.4,Permanent,Part Time,"Seattle, USA",7
+SQ01998,Vanmala,Shriharsha,Male,Product Management,40445.29,2021-07-16,50 - 100K,1.0,Permanent,Full Time,"Chennai, India",5
+PR04446,Sameer,Shashank Sapra,Female,Research and Development,92336.08,2021-08-23,50 - 100K,1.0,Permanent,Full Time,"Hyderabad, India",5
+SQ01283,Barr,Faughny,Female,Marketing,68008.55,2020-08-19,50 - 100K,1.0,Permanent,Full Time,"Auckland, New Zealand",6
+SQ01026,Anumati,Shyamari Meherhomji,Male,Product Management,74924.65,2021-02-12,50 - 100K,1.0,Permanent,Full Time,"Hyderabad, India",6
+TN01912,Fred,Dudeney,Male,Services,88689.09,2019-10-02,50 - 100K,1.0,Permanent,Full Time,"Seattle, USA",7
+VT02319,Tarala,Vishaal,Female,Research and Development,96555.53,2019-01-24,50 - 100K,0.2,Temporary,Part Time,"Hyderabad, India",8
+SQ04960,Shubhra,Potla,Female,Support,71924.85,2019-12-23,50 - 100K,1.0,Permanent,Full Time,"Chennai, India",7
+SQ01829,Mabel,Orrow,Male,Product Management,31241.24,2019-09-17,50 - 100K,1.0,Permanent,Full Time,Remote,7
+SQ00022,Carlin,Demke,Male,Business Development,110042.37,2020-03-24,Above 100K,1.0,Permanent,Full Time,"Columbus, USA",7
+TN00214,Hemavati,Muthiah,Female,Training,37902.35,2019-12-24,50 - 100K,1.0,Permanent,Full Time,"Chennai, India",7
+TN02798,Krittika,Gaekwad,Female,Business Development,33031.26,2019-01-03,50 - 100K,0.4,Permanent,Part Time,"Hyderabad, India",8
+VT02532,Adey,Ryal,Female,Legal,32496.88,2018-05-14,50 - 100K,1.0,Temporary,Full Time,Remote,9
+PR02321,Evanne,Sheryn,Female,Services,81897.79,2018-02-15,50 - 100K,1.0,Permanent,Full Time,"Auckland, New Zealand",9
+SQ03116,Syd,Fearn,Male,Engineering,108872.77,2019-02-25,Above 100K,1.0,Permanent,Full Time,Remote,8
+SQ02638,Cara,Havers,Male,Marketing,89605.13,2018-06-07,50 - 100K,1.0,Permanent,Full Time,"Seattle, USA",9
+VT03704,Egor,Minto,NA,Legal,63447.07,2020-11-13,50 - 100K,1.0,Temporary,Full Time,"Wellington, New Zealand",6
+VT04552,Theresita,Chasmer,Female,Product Management,106665.67,2018-07-30,Above 100K,1.0,Temporary,Full Time,"Columbus, USA",8
+SQ04665,Collin,Jagson,Male,Services,100424.23,2019-12-02,Above 100K,1.0,Permanent,Full Time,"Auckland, New Zealand",7
+VT00336,Shevantilal,Muppala,Male,Services,47646.95,2019-11-22,50 - 100K,0.3,Fixed Term,Part Time,"Chennai, India",7
+TN01256,Shattesh,Utpat,Male,Legal,28481.16,2020-03-26,50 - 100K,1.0,Permanent,Full Time,"Hyderabad, India",7
+PR03271,Stan,Tolliday,Female,Sales,39535.49,2018-10-24,50 - 100K,0.3,Permanent,Part Time,Remote,8
+VT01101,Adela,Dowsett,Male,Support,95017.1,2018-07-02,50 - 100K,1.0,Fixed Term,Full Time,"Seattle, USA",8
+TN04660,Thedrick,Bothwell,Male,Business Development,69764.1,2020-12-30,50 - 100K,1.0,Fixed Term,Full Time,"Seattle, USA",6
+VT00596,Letisha,Carrett,Female,Sales,84598.88,2020-10-12,50 - 100K,1.0,Fixed Term,Full Time,"Seattle, USA",6
+VT03552,Kamalakshi,Mukundan,Male,Engineering,36536.26,2021-06-11,50 - 100K,1.0,Temporary,Full Time,"Hyderabad, India",5
+TN00083,Chandana,Sannidhi Surnilla,Female,Business Development,61688.77,2018-09-03,50 - 100K,0.9,Permanent,Part Time,"Chennai, India",8
+SQ02643,Indu,Varada Sumedh,Female,Engineering,88425.08,2019-07-16,50 - 100K,1.0,Permanent,Full Time,"Hyderabad, India",7
+SQ00914,Karuna,Pashupathy,Female,Product Management,38438.24,2020-05-11,50 - 100K,1.0,Permanent,Full Time,"Chennai, India",7
+TN02674,Antonetta,Coggeshall,Male,Sales,96753.78,2021-10-25,50 - 100K,1.0,Permanent,Full Time,"Auckland, New Zealand",5
+TN02727,Wald,Bountiff,Female,Support,28974.03,2019-09-25,50 - 100K,1.0,Permanent,Full Time,"Auckland, New Zealand",7
+VT01323,Mardav,Ramaswami,Female,Business Development,86233.83,2019-08-29,50 - 100K,1.0,Fixed Term,Full Time,"Chennai, India",7
+PR03886,Edd,MacKnockiter,Male,Accounting,119022.49,2021-08-23,Above 100K,1.0,Permanent,Full Time,"Auckland, New Zealand",5
+PR00746,Hogan,Iles,Female,Accounting,114177.23,2020-03-18,Above 100K,1.0,Permanent,Full Time,"Wellington, New Zealand",7
+SQ03387,Robinia,Scholling,Female,Human Resources,100731.95,2020-04-15,Above 100K,1.0,Permanent,Full Time,"Auckland, New Zealand",7
+SQ00105,Sarayu,Ragunathan,Female,Training,86010.54,2018-03-05,50 - 100K,1.0,Permanent,Full Time,"Chennai, India",9
+SQ02424,Kevalkumar,Solanki,Male,Accounting,52270.22,2019-02-25,50 - 100K,0.3,Permanent,Part Time,"Chennai, India",8
+VT01703,Upendra,Swati,Male,Engineering,61624.77,2018-11-26,50 - 100K,0.3,Fixed Term,Part Time,"Hyderabad, India",8
+SQ02703,Deepit,Ranjana,Female,Marketing,104903.79,2019-07-03,Above 100K,1.0,Permanent,Full Time,"Chennai, India",7
+VT04373,Edi,Hofton,Male,Research and Development,28160.79,2018-01-29,50 - 100K,1.0,Temporary,Full Time,Remote,9
+SQ03733,Revkah,Antonacci,Male,Engineering,109143.17,2020-04-24,Above 100K,1.0,Permanent,Full Time,"Wellington, New Zealand",7
+VT04467,Amal,Nimesh,Female,Marketing,70755.5,2020-09-16,50 - 100K,0.8,Temporary,Part Time,"Hyderabad, India",6
+VT01610,Kunja,Prashanta Vibha,Female,Accounting,76303.82,2018-12-24,50 - 100K,1.0,Fixed Term,Full Time,"Hyderabad, India",8
+PR02016,Iris,Wagg,Female,Engineering,58861.19,2019-07-08,50 - 100K,1.0,Permanent,Full Time,"Columbus, USA",7
+VT04415,Malory,Biles,Female,Training,58744.17,2018-03-12,50 - 100K,1.0,Temporary,Full Time,"Columbus, USA",9
+TN04067,Lea,Chaplin,Female,Human Resources,73488.68,2019-04-15,50 - 100K,1.0,Fixed Term,Full Time,"Seattle, USA",8
+TN04175,Hinda,Label,Female,Human Resources,92704.48,2018-11-26,50 - 100K,1.0,Fixed Term,Full Time,"Columbus, USA",8
+VT00687,Godavari,Veena,Male,Engineering,78443.78,2019-05-14,50 - 100K,1.0,Fixed Term,Full Time,"Hyderabad, India",8
+PR01269,Eleonore,Airdrie,Female,Engineering,97105.19,2021-08-17,50 - 100K,1.0,Permanent,Full Time,"Columbus, USA",5
+TN00579,Rafaelita,Blaksland,Female,Services,109163.39,2020-07-07,Above 100K,0.8,Permanent,Part Time,"Seattle, USA",6
+TN03097,Bendite,Bloan,Male,Marketing,31816.57,2019-02-01,50 - 100K,0.3,Fixed Term,Part Time,Remote,8
+SQ02174,Sidoney,Yitzhok,Female,Engineering,118442.54,2020-12-28,Above 100K,1.0,Permanent,Full Time,"Auckland, New Zealand",6
+PR02957,Vaughn,Carvill,Female,Training,84745.93,2019-08-30,50 - 100K,1.0,Permanent,Full Time,"Wellington, New Zealand",7
+TN01601,Melva,Jickells,Female,Product Management,68795.48,2021-03-22,50 - 100K,0.2,Permanent,Part Time,Remote,6
+SQ01730,Austine,Littlewood,Female,Services,32269.91,2018-09-03,50 - 100K,1.0,Permanent,Full Time,Remote,8
+TN03355,Ruby,Cracie,Male,Research and Development,78705.93,2018-11-05,50 - 100K,1.0,Fixed Term,Full Time,"Seattle, USA",8
+VT01246,Zach,Polon,Male,Marketing,53535.62,2020-10-06,50 - 100K,0.5,Fixed Term,Part Time,"Seattle, USA",6
+PR02275,Louise,Lamming,Female,Sales,41934.71,2019-11-11,50 - 100K,1.0,Permanent,Full Time,Remote,7
+TN04166,Tadio,Dowdle,Female,Product Management,91929.69,2020-09-11,50 - 100K,1.0,Fixed Term,Full Time,Remote,6
+SQ00070,Larissa,Ingledow,Male,Research and Development,62281.24,2018-06-21,50 - 100K,1.0,Permanent,Full Time,Remote,8
+TN01701,Yves,Pawlik,Male,Accounting,57925.91,2019-04-17,50 - 100K,0.5,Permanent,Part Time,"Wellington, New Zealand",8
+VT03298,Nonah,Bissell,Male,Engineering,82239.53,2020-01-16,50 - 100K,1.0,Temporary,Full Time,"Columbus, USA",7
+TN04892,Luca,Wolstenholme,Male,Engineering,53184.02,2018-03-21,50 - 100K,1.0,Fixed Term,Full Time,Remote,9
+PR01055,Devasree,Fullara Saurin,Male,Accounting,35936.31,2018-05-21,50 - 100K,1.0,Permanent,Full Time,"Chennai, India",9
+SQ04437,Hephzibah,Summerell,Female,Services,28305.08,2019-10-16,50 - 100K,1.0,Permanent,Full Time,Remote,7
+PR00770,Beryl,Burnsyde,Male,Legal,29774.76,2020-10-01,50 - 100K,1.0,Permanent,Full Time,"Wellington, New Zealand",6
+VT01762,Geena,Raghavanpillai,Male,Accounting,102515.81,2020-03-12,Above 100K,1.0,Fixed Term,Full Time,"Chennai, India",7
+VT04273,Brad,Gumb,Male,Accounting,38825.18,2019-08-19,50 - 100K,1.0,Temporary,Full Time,Remote,7
+SQ00187,Rupak,Mehra,Female,Services,71229.42,2020-12-01,50 - 100K,1.0,Permanent,Full Time,"Hyderabad, India",6
+PR00113,Van,Tuxwell,Female,Business Development,80695.74,2018-09-17,50 - 100K,1.0,Permanent,Full Time,"Columbus, USA",8
+PR01383,Addi,Studdeard,Female,Product Management,72502.61,2021-02-08,50 - 100K,1.0,Permanent,Full Time,"Wellington, New Zealand",6
+TN00258,Joyce,Leyband,Female,Product Management,68197.9,2020-10-15,50 - 100K,1.0,Permanent,Full Time,"Auckland, New Zealand",6
+VT00476,Adolph,Hartin,Male,Product Management,89960.6,2019-02-19,50 - 100K,1.0,Fixed Term,Full Time,"Auckland, New Zealand",8
+TN01256,Sawini,Chandan,Male,Legal,28481.16,2020-03-26,50 - 100K,1.0,Permanent,Full Time,"Hyderabad, India",7
+VT04093,Baruna,Ogale,Female,Training,116767.63,2020-04-28,Above 100K,0.4,Temporary,Part Time,"Chennai, India",7
+TN01566,Fonzie,O'Shea,Male,Product Management,80360.41,2020-12-02,50 - 100K,1.0,Permanent,Full Time,Remote,6
+PR04851,Rodina,Drinan,Female,Sales,77045.44,2019-06-20,50 - 100K,1.0,Permanent,Full Time,Remote,7
+PR00007,Torrance,Collier,Female,Training,96135.75,2020-07-13,50 - 100K,0.3,Permanent,Part Time,"Wellington, New Zealand",6
+SQ03491,Freda,Legan,Female,Sales,102129.37,2021-07-19,Above 100K,1.0,Permanent,Full Time,"Columbus, USA",5
+SQ02465,Bernie,Gorges,Female,Training,99965.97,2018-02-02,50 - 100K,1.0,Permanent,Full Time,Remote,9
+VT00194,Violante,Courtonne,Female,Product Management,49625.64,2021-07-07,50 - 100K,0.5,Fixed Term,Part Time,Remote,5
+TN00328,Jeannie,Petracco,Female,Engineering,94815.28,2018-12-06,50 - 100K,1.0,Permanent,Full Time,"Seattle, USA",8
+PR03137,Jagajeet,Viraj,Male,Support,36714.38,2020-12-10,50 - 100K,1.0,Permanent,Full Time,"Chennai, India",6
+PR00246,Husein,Augar,Female,Marketing,67905.8,2020-12-29,50 - 100K,1.0,Permanent,Full Time,Remote,6
+SQ02371,Alida,Welman,Male,Human Resources,69862.38,2018-12-24,50 - 100K,1.0,Permanent,Full Time,"Wellington, New Zealand",8
+VT04350,Kulbhushan,Moorthy,Male,Business Development,106400.02,2020-07-09,Above 100K,1.0,Temporary,Full Time,"Chennai, India",6
+SQ02035,Anni,Izzard,Male,Human Resources,103494.94,2018-06-05,Above 100K,1.0,Permanent,Full Time,Remote,9
+SQ00286,Ilesh,Dasgupta,Female,Legal,61213.01,2021-06-18,50 - 100K,1.0,Permanent,Full Time,"Chennai, India",5
+TN02205,Madhumati,Gazala Soumitra,Male,Research and Development,69709.51,2019-01-07,50 - 100K,1.0,Permanent,Full Time,"Hyderabad, India",8
+VT00740,Chitrasen,Laul,Female,Research and Development,46751.7,2020-01-13,50 - 100K,1.0,Fixed Term,Full Time,"Hyderabad, India",7
+PR01476,Jaishree,Atasi Yavatkar,Male,Services,77096.05,2018-04-27,50 - 100K,1.0,Permanent,Full Time,"Chennai, India",9
+SQ03112,Kantimoy,Pritish,Male,Product Management,77743.15,2020-03-30,50 - 100K,1.0,Permanent,Full Time,"Chennai, India",7
+PR01943,Rameshwari,Chikodi,Male,Human Resources,48525.71,2018-06-13,50 - 100K,1.0,Permanent,Full Time,"Hyderabad, India",8
+VT04350,Lalit,Kothari,Male,Business Development,106400.02,2020-07-09,Above 100K,1.0,Temporary,Full Time,"Chennai, India",6
+VT01996,Hali,Behnecke,Male,Human Resources,65569.36,2018-07-12,50 - 100K,1.0,Fixed Term,Full Time,"Auckland, New Zealand",8
+SQ01998,Sahas,Sanabhi Shrikant,Male,Product Management,40445.29,2021-07-16,50 - 100K,1.0,Permanent,Full Time,"Chennai, India",5
+SQ02624,Gwenneth,Fealey,Female,Engineering,114772.32,2021-02-24,Above 100K,1.0,Permanent,Full Time,"Columbus, USA",6
+SQ02565,Konstantin,Timblett,Female,Training,56253.81,2021-08-13,50 - 100K,1.0,Permanent,Full Time,"Auckland, New Zealand",5
+SQ02582,Kaishori,Harathi Kateel,Female,Product Management,51798.25,2019-07-19,50 - 100K,1.0,Permanent,Full Time,"Hyderabad, India",7
+TN02397,Mendel,Gentsch,Male,Human Resources,28329.77,2018-10-29,50 - 100K,1.0,Permanent,Full Time,"Seattle, USA",8
+TN04265,Rushil,Kripa,Female,Training,93964.3,2021-09-15,50 - 100K,0.4,Fixed Term,Part Time,"Hyderabad, India",5
+TN02204,Aldrich,Glenny,Male,Business Development,90884.32,2020-07-27,50 - 100K,0.5,Permanent,Part Time,"Columbus, USA",6
+PR01306,Patti,Dradey,Male,Services,84742.86,2020-09-24,50 - 100K,1.0,Permanent,Full Time,"Auckland, New Zealand",6
+VT03771,Marjie,Bamford,Male,Sales,80772.92,2020-11-02,50 - 100K,1.0,Temporary,Full Time,Remote,6
+SQ04613,Sarojini,Naueshwara,Female,Human Resources,85264.38,2018-04-30,50 - 100K,1.0,Permanent,Full Time,"Chennai, India",9
+PR02436,Marmaduke,Worssam,Female,Engineering,78378.2,2018-12-31,50 - 100K,0.4,Permanent,Part Time,Remote,8
+VT00534,Roselle,Wandrach,Male,Sales,91314.75,2020-04-10,50 - 100K,1.0,Fixed Term,Full Time,"Seattle, USA",7
+PR03804,Sartaj,Probal,Male,Legal,66572.58,2020-12-28,50 - 100K,1.0,Permanent,Full Time,"Chennai, India",6
+TN01396,Koral,Gerriet,Male,Support,30077.45,2019-01-09,50 - 100K,1.0,Permanent,Full Time,"Wellington, New Zealand",8
+TN02377,Anjela,Spancock,NA,Accounting,98012.63,2019-11-11,50 - 100K,1.0,Permanent,Full Time,Remote,7
+PR03532,Crawford,Scad,Male,Human Resources,72876.91,2020-01-07,50 - 100K,1.0,Permanent,Full Time,Remote,7
+TN02988,Mahindra,Sreedharan,Male,Engineering,92943.89,2021-11-10,50 - 100K,1.0,Permanent,Full Time,"Hyderabad, India",5
+VT04905,Suchira,Bhanupriya Tapti,Female,Human Resources,29808.07,2018-07-10,50 - 100K,0.3,Temporary,Part Time,"Hyderabad, India",8
+PR04366,Carry,Loblie,Female,Sales,47551.89,2019-01-03,50 - 100K,1.0,Permanent,Full Time,"Auckland, New Zealand",8
+TN03032,Fullara,Sushanti Mokate,Female,Research and Development,39700.82,2021-01-07,50 - 100K,0.8,Permanent,Part Time,"Chennai, India",6
+TN04775,Hridaynath,Tendulkar,Female,Legal,31089.22,2019-11-07,50 - 100K,1.0,Fixed Term,Full Time,"Chennai, India",7
+SQ03625,Fidela,Artis,Female,Sales,78020.39,2020-03-09,50 - 100K,1.0,Permanent,Full Time,Remote,7
